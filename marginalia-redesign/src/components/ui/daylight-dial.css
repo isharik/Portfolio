@@ -1,0 +1,5 @@
+.portfolio-daylight-dial { position: absolute; z-index: 2; top: -5px; right: 5px; width: 64px; height: 64px; border-radius: 50%; filter: drop-shadow(0 4px 7px color-mix(in srgb, var(--ink) 14%, transparent)); }
+.portfolio-daylight-dial > div { border-radius: 50%; }
+.folio-header .header-person { margin-right: 34px; }
+@media (max-width: 760px) { .portfolio-daylight-dial { top: -4px; right: 2px; transform: scale(.88); transform-origin: top right; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-daylight-dial { filter: none; } }

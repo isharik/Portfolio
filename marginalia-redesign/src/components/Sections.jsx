@@ -9,6 +9,7 @@ import ProjectDetail, { projectDetailImages } from './ui/ProjectDetail'
 import ContributionSkyline from './ui/ContributionSkyline'
 import KineticGridBackground from './ui/KineticGridBackground'
 import FactsMediaPreview, { SpotifyMark } from './ui/FactsMediaPreview'
+import MusicCassetteExperience from './ui/MusicCassetteExperience'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
@@ -1056,14 +1057,14 @@ export function Facts() {
         </div>)}
       </div>
       {exploring && createPortal(
-        <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={() => setExploring(false)}>
+        <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={event => { if (event.target === event.currentTarget) setExploring(false) }}>
           <section className={`facts-modal-card is-${kind}${fieldGuide ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
             <button type="button" className="facts-modal-close" onClick={() => setExploring(false)} aria-label="Close highlights">×</button>
             <header><span className="facts-modal-index">{activeFact.eyebrow} / Beyond the CV</span><Scribble>{activeFact.handle}</Scribble><h3>{activeFact.title}</h3><p>{activeFact.text}</p>{activeFact.href && kind !== 'youtube' && <a className="facts-modal-brand" href={activeFact.href} target="_blank" rel="noreferrer" aria-label={activeFact.action}>
               {activeFact.brand === 'spotify' ? <SpotifyMark size={21} /> : activeFact.brand === 'x' ? <XMark /> : activeFact.brand === 'instagram' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> : <span className="facts-modal-brand-icon is-video" aria-hidden="true">▶</span>}
               <span>{activeFact.brand === 'spotify' ? 'SPOTSICK on Spotify' : activeFact.brand === 'youtube' ? 'EchoPlex FPS on YouTube' : activeFact.brand === 'x' ? '@isharik99 on X' : '@purelyvisual_ on Instagram'} <i aria-hidden="true">↗</i></span>
             </a>}</header>
-            {kind === 'spotify' ? <MusicStrip samples={activeFact.samples} onPreview={setPreviewSample} previewOpen={Boolean(previewSample)} />
+            {kind === 'spotify' ? <MusicCassetteExperience samples={activeFact.samples} />
               : kind === 'youtube' ? <GamingShelf clips={activeFact.samples} onPreview={setPreviewSample} />
               : kind === 'movies' ? <MovieShelf samples={activeFact.samples} />
               : kind === 'x' ? <Web3DominoGallery samples={activeFact.samples} />

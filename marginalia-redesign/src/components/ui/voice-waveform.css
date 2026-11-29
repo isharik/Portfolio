@@ -1,0 +1,32 @@
+:root .voice-note-dialog { width: min(530px, calc(100vw - 28px)); border: 1px solid #343438; border-radius: 15px; background: #171719; color: #f4f4f4; color-scheme: dark; box-shadow: 0 26px 78px #0008; }
+:root .voice-note-dialog::backdrop { background: #050509a8; backdrop-filter: blur(12px); }
+:root .voice-note-dialog[open] { animation: voice-wave-open 220ms cubic-bezier(.23,1,.32,1) both; }
+@keyframes voice-wave-open { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+.voice-wave-player { position: relative; padding: 27px 21px 20px; font-family: var(--sans); }
+.voice-wave-player .voice-note-close { top: 12px; right: 13px; width: 27px; height: 27px; border: 0; background: transparent; color: #aaa; font-size: 21px; opacity: .65; }
+.voice-wave-player .voice-note-close:is(:hover,:focus-visible) { opacity: 1; }
+.voice-wave-header { display: flex; align-items: center; gap: 12px; padding-right: 26px; }
+.voice-wave-icon { position: relative; display: grid; flex: none; width: 50px; height: 50px; place-items: center; border-radius: 14px; background: linear-gradient(135deg,#57516a,#262333); color: #fff; }
+.voice-wave-icon > svg { width: 23px; height: 23px; }
+.voice-wave-icon span { position: absolute; right: 5px; bottom: 4px; font: 7px/1 var(--sans); }
+.voice-wave-header h2 { margin: 0 0 3px; font: 600 14px/1.2 var(--sans); letter-spacing: -.02em; color: #fff; }
+.voice-wave-header p { margin: 0 0 3px; color: #a7a7ad; font: 12px/1.2 var(--sans); }
+.voice-wave-header small { display: inline-flex; align-items: center; gap: 5px; color: #85858d; font: 10px/1.2 var(--sans); }
+.voice-wave-header small i { width: 5px; height: 5px; border-radius: 50%; background: #777; }.voice-wave-header small i[data-playing="true"] { background: #f2f2f2; }
+.voice-waveform { position: relative; display: flex; align-items: center; gap: 2px; height: 70px; margin: 20px 0 4px; outline: none; cursor: pointer; touch-action: none; }
+.voice-waveform:focus-visible { outline: 2px solid #aaa; outline-offset: 5px; border-radius: 5px; }
+.voice-waveform > span { flex: 1 1 0; min-width: 2px; max-height: 60px; border-radius: 9px; background: #4b4b4e; transition: background-color 120ms ease; }
+.voice-waveform > span.is-heard { background: #f0f0f1; }
+.voice-wave-playhead { position: absolute; top: 2px; bottom: 0; width: 1px; background: #9e9ea2; pointer-events: none; }
+.voice-wave-playhead::before { content: ''; position: absolute; top: -4px; left: -3px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.voice-wave-times { display: flex; justify-content: space-between; color: #c2c2c5; font: 10px/1 var(--sans); }
+.voice-wave-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 15px; border-top: 1px solid #333337; }
+.voice-wave-transport, .voice-wave-volume { display: flex; align-items: center; gap: 9px; }
+.voice-wave-controls button { display: grid; flex: none; width: 27px; height: 31px; padding: 0; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #a5a5aa; cursor: pointer; transition: color 140ms ease, transform 140ms cubic-bezier(.23,1,.32,1), background-color 140ms ease; }
+.voice-wave-controls button:is(:hover,:focus-visible) { color: #fff; background: #303034; outline: none; }.voice-wave-controls button:active { transform: scale(.94); }
+.voice-wave-controls button svg { width: 16px; height: 16px; }.voice-wave-controls .voice-note-play { width: 38px; height: 38px; border-radius: 50%; background: #f1f1f2; color: #171719; }.voice-wave-controls .voice-note-play:is(:hover,:focus-visible) { background: #fff; color: #171719; }
+.voice-wave-controls .voice-wave-rate { width: 30px; height: 25px; border: 1px solid #38383e; font: 10px/1 var(--sans); }
+.voice-wave-volume { margin-left: auto; gap: 5px; }.voice-wave-volume input { width: 84px; accent-color: #e5e5e7; cursor: pointer; }
+.voice-wave-error { margin: 9px 0 0; color: #f5a9a9; font: 11px var(--sans); }
+@media (max-width: 460px) { .voice-wave-player { padding: 22px 16px 16px; }.voice-waveform { gap: 1px; }.voice-waveform > span { min-width: 1px; }.voice-wave-volume input { width: 54px; }.voice-wave-transport, .voice-wave-volume { gap: 3px; } }
+@media (prefers-reduced-motion: reduce) { :root .voice-note-dialog[open] { animation: none; }.voice-waveform > span, .voice-wave-controls button { transition: none; } }

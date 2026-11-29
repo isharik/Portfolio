@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { playUiSound } from '../utils/uiSound'
+import DaylightDial from './ui/DaylightDial'
+import './ui/daylight-dial.css'
 
 const sections = [
   ['home', 'Cover', 'home'], ['about', 'Hello', 'user'], ['education', 'Education', 'education'], ['experience', 'Experience', 'briefcase'],
@@ -26,8 +28,6 @@ export function SiteChrome({ theme, onTheme }) {
   const [open, setOpen] = useState(true)
   const [isScrolledAway, setIsScrolledAway] = useState(false)
   const [isPeekOpen, setIsPeekOpen] = useState(false)
-  const lampStartY = useRef(null)
-  const lampWasPulled = useRef(false)
   const sectionScroll = useRef(0)
 
   const keepIndexOpenWhileScrolling = () => {
@@ -42,21 +42,6 @@ export function SiteChrome({ theme, onTheme }) {
     setIsScrolledAway(false)
     setIsPeekOpen(false)
     keepIndexOpenWhileScrolling()
-  }
-
-  const handleLampPointerDown = event => {
-    lampStartY.current = event.clientY
-    event.currentTarget.setPointerCapture?.(event.pointerId)
-  }
-
-  const handleLampPointerUp = event => {
-    const startY = lampStartY.current
-    lampStartY.current = null
-    if (startY !== null && event.clientY - startY > 12) {
-      lampWasPulled.current = true
-      playUiSound('toggle')
-      onTheme()
-    }
   }
 
   useEffect(() => {
@@ -125,6 +110,11 @@ export function SiteChrome({ theme, onTheme }) {
           Curriculum Vitae <span>{open ? '−' : '+'}</span>
         </button>
         <a className="header-person" href="#about" onClick={() => playUiSound('navigation')}><i />Sharik Hussain <em>{active}</em></a>
+        <div className="portfolio-daylight-dial">
+          <DaylightDial value={theme} scene={false} size={64} label="Portfolio light mode" onIntent={next => {
+            if (next !== theme) { playUiSound('toggle'); onTheme() }
+          }} />
+        </div>
       </header>
       <nav className={`folio-index ${open && !isDormant ? 'is-open' : ''}`} inert={!open || isDormant} aria-label="Portfolio index">
         {sections.map(([id, label, icon]) => (
@@ -134,16 +124,6 @@ export function SiteChrome({ theme, onTheme }) {
           </a>
         ))}
       </nav>
-      <button className={`lamp-toggle ${theme === 'light' ? 'is-lit' : ''}`} onPointerDown={handleLampPointerDown} onPointerUp={handleLampPointerUp} onPointerCancel={() => { lampStartY.current = null }} onClick={() => {
-        if (lampWasPulled.current) {
-          lampWasPulled.current = false
-          return
-        }
-        playUiSound('toggle')
-        onTheme()
-      }} aria-label={`Pull down or click to switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
-        <span className="lamp-cap" /><span className="lamp-bulb" /><span className="lamp-chain" /><span className="lamp-pull" />
-      </button>
     </>
   )
 }
