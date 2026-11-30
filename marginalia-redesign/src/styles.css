@@ -522,7 +522,6 @@ h2 { font-size: clamp(74px, 9vw, 132px); line-height: .85; margin-bottom: 28px; 
   .sheet { padding-inline: 34px; }
   .about-sheet, .education-sheet, .contact-sheet { gap: 42px; }
   .project-gallery { gap: 12px; }
-  .experience-row { grid-template-columns: 32px 40px 240px 1fr; gap: 12px; }
   .facts-heading { margin-left: 42%; }
 }
 
@@ -610,18 +609,6 @@ h2 { font-size: clamp(74px, 9vw, 132px); line-height: .85; margin-bottom: 28px; 
   .credential-list a > u::before { content: ''; position: absolute; left: 8px; top: 8px; width: 9px; height: 9px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); transform: rotate(45deg); }
   .credential-list a > u::after { content: ''; position: absolute; left: 6px; top: 15px; width: 13px; height: 2px; background: var(--blue); transform: rotate(-45deg); transform-origin: left center; }
   .credential-list a[aria-disabled="true"]::after { display: none; }
-  .experience-heading { display: block; }
-  .experience-heading .ink-underline { top: auto; bottom: -9px; left: 0; }
-  .experience-heading .scribble { display: block; margin: 25px 0; }
-  .experience-sheet { min-height: 0; padding: 0; }
-  .experience-pin,.experience-pin.has-expanded { display: block; padding: 76px 22px 64px; }
-  .experience-map-viewport { display: block; overflow: visible; padding-block: 10px; }
-  .experience-map-line { display: none; }
-  .experience-list { display: grid; width: auto; gap: 16px; padding-inline: 0; transform: none!important; }
-  .experience-row { width: auto; min-height: 0; grid-template-columns: 26px 36px minmax(0,1fr); padding: 20px 18px; }
-  .experience-row p { grid-column: 3; font-size: 13px; }
-  .experience-open { grid-column: 3; justify-self: start; }
-  .experience-detail { grid-column: 1 / -1; }
   .skills-sheet { display: block; padding: 72px 22px 64px; }
   .skills-top { display: block; }
   .skills-top .scribble { display: block; margin: 18px 0 35px; }

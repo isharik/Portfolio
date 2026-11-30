@@ -298,12 +298,24 @@ export function Education() {
   )
 }
 
+const experienceChapters = [
+  { label: 'AI quality in practice', measuresLabel: 'From my resume', measures: ['~40 outputs / day', '~15 issues / week'], details: ['A fluent AI answer can still miss the task. At Invisible Technologies, I evaluated roughly 40 generated outputs a day for accuracy, relevance, clarity, and compliance with the review guidelines.', 'I also checked SonarQube findings and browser compatibility with BrowserStack. By documenting around 15 quality issues each week in Zendesk, I made the problem traceable for the people who needed to fix it.'] },
+  { label: 'The human side of systems', measuresLabel: 'From my resume', measures: ['~25 queries / day', '~8 escalations / week', '3 languages'], details: ['At Datamark, I helped about 25 customers a day with account access, platform navigation, application problems, and basic network connectivity. The useful answer was the one the customer could actually follow.', 'I adapted explanations in English, Hindi, and Urdu, and documented roughly eight escalated cases a week with symptoms, diagnostic steps, and follow-ups. Accuracy and empathy mattered together.'] },
+  { label: 'Reliable operations', measuresLabel: 'From my resume', measures: ['~15 requests / week', '~10 admin tasks / week', '8 solution records'], details: ['At KodeKloud, I helped students get unstuck when access or networking issues blocked their work, resolving about 15 support requests a week with step-by-step guidance.', 'Alongside roughly ten weekly Linux administration tasks, I recorded eight reusable solutions to recurring problems. The documentation turned an individual fix into a clearer path for the next person.'] },
+  { label: 'From needs to plans', measuresLabel: 'From my resume', measures: ['6 deliverables', '4 technical summaries'], details: ['At Deloitte India, I contributed to six consulting deliverables by researching technical questions, organizing findings, and supporting solution analysis.', 'Four business-facing summaries turned that work into explanations nontechnical stakeholders could use. I learned to make the thinking behind a recommendation as clear as the recommendation itself.'] },
+  { label: 'Teaching systems to learn', measures: ['Label accuracy', 'Guideline consistency', 'Multimodal review'], details: ['At Micro1, I support AI training by annotating and reviewing image, video, voice, and audio data. Each task has its own guidelines, so a useful label has to be both precise and consistent with the wider dataset.', 'The work extends to computer vision, face-recognition, robotics, and Hindi-language audio evaluation. I review annotations for accuracy and compliance so the next training stage starts with dependable human feedback.'] },
+  { label: 'Reasoning under review', measures: ['Step accuracy', 'Solution completeness', 'Error diagnosis'], details: ['At Outlier, I review AI-generated solutions across mathematics, STEM, computer science, and logic. I create and validate technical problems too, which means checking the route to an answer, not just the final line.', 'When a solution fails, I locate the calculation error, invalid step, or inconsistency and explain it clearly. Python and Java knowledge help me test coding and computational reasoning against the task itself.'] },
+  { label: 'Quality at the last mile', measures: ['Code correctness', 'Reasoning quality', 'Task alignment'], details: ['At SuperAnnotate, I review Python solutions and AI-generated code for correctness, logical consistency, and fit with the task requirements. I also validate mathematical reasoning, looking for calculation mistakes, flawed assumptions, and gaps in the solution.', 'The review ends with structured feedback on what holds up and what needs revision. Consistent criteria make that judgment useful across both coding and mathematics work.'] },
+]
+
 export function Experience() {
   const [expanded, setExpanded] = useState(null)
   const [scrollFocus, setScrollFocus] = useState(0)
   const sectionRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
+  const chapterListRef = useRef(null)
+  const chapterTouchRef = useRef(null)
   const wheelLockRef = useRef(false)
   const entryLandingRef = useRef(false)
   const previousTopRef = useRef(null)
@@ -311,6 +323,16 @@ export function Experience() {
   const toggleExperience = index => {
     setExpanded(current => current === index ? null : index)
     setScrollFocus(index)
+  }
+  const selectChapter = index => {
+    const next = Math.max(0, Math.min(experiences.length - 1, index))
+    setScrollFocus(next)
+    setExpanded(current => current === null ? null : next)
+    const list = chapterListRef.current
+    const chapter = list?.children[next]
+    if (list && chapter && window.innerWidth <= 700) {
+      list.scrollTo({ left: chapter.offsetLeft - list.offsetLeft - (list.clientWidth - chapter.clientWidth) / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    }
   }
 
   useEffect(() => {
@@ -321,17 +343,19 @@ export function Experience() {
       const mapViewport = viewportRef.current
       const mapTrack = trackRef.current
       if (mapViewport && mapTrack) {
-        const trackTravel = Math.max(0, mapTrack.scrollWidth - mapViewport.clientWidth)
-        const progress = experiences.length > 1 ? scrollFocus / (experiences.length - 1) : 0
-        // Integer pixel movement avoids sub-pixel text rasterisation inside
-        // the cards while the horizontal track is in motion.
-        mapTrack.style.transform = `translateX(${-Math.round(trackTravel * progress)}px)`
+        const firstChapter = mapTrack.children[0]
+        const selectedChapter = mapTrack.children[scrollFocus]
+        if (firstChapter && selectedChapter) {
+          // Use the real chapter offset so every role begins at the same edge.
+          mapTrack.style.transform = 'none'
+        }
       }
     }
 
     const handleWheel = event => {
       const direction = Math.sign(event.deltaY)
       if (!direction) return
+      if (window.innerWidth <= 700) return
       const bounds = section.getBoundingClientRect()
       const viewport = window.innerHeight || 1
       // The first downward gesture that reaches this section is a landing
@@ -343,12 +367,12 @@ export function Experience() {
         entryLandingRef.current = true
         if (scrollFocus !== 0) setScrollFocus(0)
         wheelLockRef.current = true
-        window.setTimeout(() => { wheelLockRef.current = false }, 420)
+        window.setTimeout(() => { wheelLockRef.current = false }, 320)
         return
       }
       // Capture as soon as the experience stage enters the reading zone —
       // not only when the pointer happens to be over a card.
-      const isExperienceInControl = bounds.top <= viewport * .58 && bounds.bottom >= viewport * .42
+      const isExperienceInControl = window.innerWidth > 700 && bounds.top <= viewport * .58 && bounds.bottom >= viewport * .42
       if (!isExperienceInControl) return
 
       if (wheelLockRef.current) {
@@ -363,8 +387,9 @@ export function Experience() {
 
       event.preventDefault()
       wheelLockRef.current = true
+      setExpanded(current => current === null ? null : nextIndex)
       setScrollFocus(nextIndex)
-      window.setTimeout(() => { wheelLockRef.current = false }, 680)
+      window.setTimeout(() => { wheelLockRef.current = false }, 420)
     }
 
     positionTrack()
@@ -429,42 +454,54 @@ export function Experience() {
     <section ref={sectionRef} id="experience" data-label="Experience" className="sheet paper-sheet experience-sheet">
       <div className={`experience-pin ${expanded !== null ? 'has-expanded' : ''}`}>
         <Reveal className="experience-heading">
-          <h2>Experience</h2><div className="ink-underline" />
-          <Scribble>the work behind the work ↓</Scribble>
+          <h2>Experience.</h2><Scribble>the work behind the work</Scribble>
         </Reveal>
-        <div ref={viewportRef} className="experience-map-viewport">
-          <span className="experience-map-line" aria-hidden="true" />
+        <div className="experience-chapters" aria-label="Experience chapters">
+          <button type="button" className="experience-chapter-arrow" aria-label="Previous role" disabled={scrollFocus === 0} onClick={() => selectChapter(scrollFocus - 1)}>←</button>
+          <div ref={chapterListRef} className="experience-chapter-list" role="tablist" aria-label="Roles">
+            {experiences.map((item, index) => <button key={item.company} type="button" role="tab" id={`experience-tab-${index}`} aria-controls={`experience-panel-${index}`} aria-selected={scrollFocus === index} tabIndex={scrollFocus === index ? 0 : -1} className={`experience-chapter${scrollFocus === index ? ' is-active' : ''}`} onClick={() => selectChapter(index)} onKeyDown={event => {
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault()
+                const next = Math.max(0, Math.min(experiences.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)))
+                selectChapter(next)
+                document.getElementById(`experience-tab-${next}`)?.focus()
+              }
+            }} aria-label={item.company}><img src={item.logo} alt="" /><span className="experience-chapter-number">{String(index + 1).padStart(2, '0')}</span><span className="experience-chapter-name">{item.company}</span></button>)}
+          </div>
+          <button type="button" className="experience-chapter-arrow" aria-label="Next role" disabled={scrollFocus === experiences.length - 1} onClick={() => selectChapter(scrollFocus + 1)}>→</button>
+        </div>
+        <div ref={viewportRef} className="experience-map-viewport" onTouchStart={event => { chapterTouchRef.current = event.touches[0].clientX }} onTouchEnd={event => {
+          if (chapterTouchRef.current === null) return
+          const distance = chapterTouchRef.current - event.changedTouches[0].clientX
+          chapterTouchRef.current = null
+          if (Math.abs(distance) > 50) selectChapter(scrollFocus + Math.sign(distance))
+        }} onKeyDown={event => { if (event.key === 'Escape') setExpanded(null) }}>
           <div ref={trackRef} className="experience-list">
           {experiences.map((item, index) => (
           <article
-            className={`experience-row ${expanded === index ? 'is-expanded' : ''} ${scrollFocus === index ? 'is-scroll-focus' : ''} ${index < scrollFocus ? 'is-scroll-past' : 'is-scroll-next'}`}
+            className={`experience-row ${expanded === index ? 'is-expanded' : ''} ${scrollFocus === index ? 'is-scroll-focus' : ''}`}
             key={item.company}
-            role="button"
-            tabIndex={0}
-            aria-expanded={expanded === index}
-            aria-controls={`experience-detail-${index}`}
-            onClick={() => toggleExperience(index)}
-            onKeyDown={event => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                toggleExperience(index)
-              }
-            }}
+            role="tabpanel"
+            id={`experience-panel-${index}`}
+            aria-labelledby={`experience-tab-${index}`}
+            inert={scrollFocus !== index}
           >
-            <div className="experience-index">0{index + 1}</div>
-            <img src={item.logo} alt="" />
-            <div className="experience-title"><h3>{item.company}</h3><b>{item.role}</b><span>{item.period} · {item.type}</span></div>
-            <p>{item.copy}</p>
-            <span className="experience-open">{expanded === index ? 'close ×' : 'view role +'}</span>
-            {expanded === index && <div className="experience-detail" id={`experience-detail-${index}`}>
-              <Scribble>what I contributed</Scribble>
-              <p>{item.copy} My focus was reliable execution, careful review, clear communication, and work that could stand up to real operational use.</p>
-              <div><span>Quality review</span><span>Clear documentation</span><span>Remote collaboration</span></div>
-            </div>}
+            <div className="experience-story">
+              <span className="experience-index">{experienceChapters[index].label}</span>
+              <div className="experience-title"><img src={item.logo} alt="" /><div><h3>{item.company}</h3><b className="experience-role">{item.role}</b></div></div>
+              <span className="experience-period">{item.period} <i aria-hidden="true">·</i> {item.type}</span>
+              <p className="experience-intro">{experienceChapters[index].details[0]}</p>
+              <button type="button" className="experience-open" aria-expanded={expanded === index} aria-controls={`experience-detail-${index}`} onClick={() => toggleExperience(index)}>{expanded === index ? 'Close role' : 'Explore full role'} <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{expanded === index ? <path d="m7 7 10 10M17 7 7 17" /> : <path d="M7 17 17 7M7 7h10v10" />}</svg></span></button>
+            </div>
+            <aside className={`experience-detail${expanded === index ? ' is-open' : ''}`} id={`experience-detail-${index}`} role={expanded === index ? 'dialog' : undefined} aria-label={expanded === index ? `${item.company} role details` : undefined} aria-hidden={expanded !== index} inert={expanded !== index}>
+              <div className="experience-detail-head"><span>Inside the role</span><button type="button" aria-label={`Close ${item.company} role details`} onClick={() => setExpanded(null)}>×</button></div>
+              {expanded === index && <><div className="experience-detail-copy">{experienceChapters[index].details.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><div className="experience-detail-measures"><span>{experienceChapters[index].measuresLabel || 'Focus areas'}</span>{experienceChapters[index].measures.map(measure => <b key={measure}>{measure}</b>)}</div></>}
+            </aside>
           </article>
           ))}
           </div>
         </div>
+        <div className="experience-progress"><span className="experience-progress-track"><i style={{ transform: `scaleX(${(scrollFocus + 1) / experiences.length})` }} /></span><span>{String(scrollFocus + 1).padStart(2, '0')} / {String(experiences.length).padStart(2, '0')}</span><span>Scroll to the next role <i aria-hidden="true">→</i></span></div>
       </div>
     </section>
   )

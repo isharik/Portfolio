@@ -1,0 +1,32 @@
+/* Preserve the original Skills composition; reduce only its vertical footprint. */
+@media (min-width: 761px) {
+  #skills.skills-sheet {
+    min-height: 100svh;
+    padding-top: clamp(42px, 6vh, 66px);
+    padding-bottom: clamp(36px, 5vh, 54px);
+    grid-template-columns: .72fr 1.28fr;
+    grid-template-rows: auto 210px auto;
+    column-gap: clamp(42px, 5vw, 80px);
+    align-content: center;
+  }
+  #skills .skills-top h2 { margin-bottom: 7px; }
+  #skills .skills-top .scribble { margin-bottom: 19px; }
+  #skills .skill-icons { padding-top: 9px; padding-bottom: 66px; }
+  #skills .skill-icon { width: 55px; height: 55px; }
+  #skills .skill-popover { bottom: 23px; }
+  #skills .skill-books { padding-top: 52px; margin-bottom: 5px; }
+  #skills .book { height: 25px; margin-block: 2px; font-size: 11px; }
+  #skills .skills-copy { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
+  #skills .skill-column h3 { margin-bottom: 5px; padding-bottom: 6px; font-size: 21px; }
+  #skills .skill-column > button { padding-block: 5px; font-size: 12px; line-height: 1.3; }
+  #skills .toolkit-note { bottom: 23px; }
+}
+
+@media (min-width: 761px) and (max-height: 760px) {
+  #skills.skills-sheet { grid-template-rows: auto 184px auto; }
+  #skills .skill-icons { padding-bottom: 58px; }
+  #skills .skill-icon { width: 49px; height: 49px; }
+  #skills .skill-books { padding-top: 42px; }
+  #skills .book { height: 23px; margin-block: 1px; }
+  #skills .skill-column > button { padding-block: 4px; }
+}
