@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import './facts-media-preview.css'
+import PhotographyPreview from './PhotographyPreview'
 
 const musicPreviewSeconds = 11
 const tonearmCueMs = 150
@@ -112,7 +113,11 @@ function VinylPreview({ sample }) {
   )
 }
 
-export default function FactsMediaPreview({ sample, onClose }) {
+export default function FactsMediaPreview(props) {
+  return props.sample.photos?.length ? <PhotographyPreview {...props} /> : <OtherMediaPreview {...props} />
+}
+
+function OtherMediaPreview({ sample, onClose }) {
   const dialog = useRef(null)
   const [photoIndex, setPhotoIndex] = useState(0)
   const music = Boolean(sample.track)

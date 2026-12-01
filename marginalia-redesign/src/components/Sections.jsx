@@ -11,6 +11,8 @@ import KineticGridBackground from './ui/KineticGridBackground'
 import FactsMediaPreview, { SpotifyMark } from './ui/FactsMediaPreview'
 import MusicCassetteExperience from './ui/MusicCassetteExperience'
 import GamingRoom from './GamingRoom'
+import EditorialRoom from './EditorialRoom'
+import MovieRoom from './MovieRoom'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
@@ -878,6 +880,9 @@ export function Facts() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [exploring, setExploring] = useState(false)
   const [previewSample, setPreviewSample] = useState(null)
+  const [motionReady, setMotionReady] = useState(false)
+  const [cardsHovered, setCardsHovered] = useState(false)
+  const [cardsFocused, setCardsFocused] = useState(false)
   const factsRef = useRef(null)
   const pointerRef = useRef({ x: null, y: null })
   const personalFacts = useMemo(() => [
@@ -940,14 +945,35 @@ export function Facts() {
       samples: [
         instagramSample('Cloud 9', 'p/DcyNHViCezh', 4),
         instagramSample('Side questing', 'p/DWYhfPdkYNm', 5),
-        instagramSample('The Long Way Round', 'reel/DWWNV1TkW1U', 1),
+        instagramSample('The Art of Noticing', 'p/DV1GKVOEfqg', 5),
       ],
     },
   ], [])
   const activeFact = personalFacts[activeIndex]
   const kind = activeFact.brand || activeFact.artwork
   const fieldGuide = fieldGuides[kind]
+  const cardsOrbiting = motionReady && !cardsFocused && !exploring
+  const cardsMoving = cardsOrbiting && !cardsHovered
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    const sync = () => setMotionReady(visible && !document.hidden && !preference.matches)
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }, { threshold:.2 })
+    observer.observe(factsRef.current)
+    preference.addEventListener('change',sync)
+    document.addEventListener('visibilitychange',sync)
+    return () => { observer.disconnect(); preference.removeEventListener('change',sync); document.removeEventListener('visibilitychange',sync) }
+  },[])
+  useEffect(() => {
+    if(!cardsMoving)return
+    const timer = window.setInterval(() => setActiveIndex(index => (index + 1) % personalFacts.length),4800)
+    return () => window.clearInterval(timer)
+  },[cardsMoving,personalFacts.length])
   useEffect(() => warmImagesNear(factsRef.current, personalFacts.map(fact => fact.background)), [])
+  useEffect(() => warmImagesNear(factsRef.current, [
+    '/images/web3-feature-beyond-hype.webp', '/images/web3-feature-apt.webp', '/images/web3-feature-pulse-os.webp',
+    ...personalFacts.filter(fact => fact.brand === 'instagram').flatMap(fact => fact.samples.flatMap(sample => sample.photos || [sample.image])),
+  ]), [personalFacts])
   useEffect(() => {
     if (!exploring || previewSample) return undefined
     const onKeyDown = event => event.key === 'Escape' && setExploring(false)
@@ -962,19 +988,19 @@ export function Facts() {
         <Scribble className="facts-note">the things that never fit on a CV ↘</Scribble>
         <Reveal className="facts-heading"><h2>Beyond the <em>CV</em></h2><div className="ink-underline" /><p>A glimpse into what drives me — beyond work, beyond code.</p></Reveal>
       </div>
-      <div className="facts-accordion" aria-label="Beyond the CV interests" onPointerMove={event => {
+      <div className="facts-accordion" aria-label="Beyond the CV interests" data-motion={cardsOrbiting?'running':'paused'} data-auto={cardsMoving?'true':'false'} onPointerEnter={event=>{if(event.pointerType!=='touch')setCardsHovered(true)}} onFocusCapture={()=>setCardsFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setCardsFocused(false)}} onPointerMove={event => {
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
         const previous = pointerRef.current
         if (previous.x !== null && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 6) return
         pointerRef.current = { x: event.clientX, y: event.clientY }
         const card = event.target.closest('.facts-accordion-card')
         if (card) setActiveIndex(Number(card.dataset.index))
-      }} onPointerLeave={() => { pointerRef.current = { x: null, y: null } }}>
+      }} onPointerLeave={() => { pointerRef.current = { x: null, y: null }; setCardsHovered(false) }}>
         {personalFacts.map((fact, index) => <div
           key={fact.title}
           data-index={index}
           className={`facts-accordion-card is-${fact.brand || fact.artwork}${activeIndex === index ? ' is-active' : ''}`}
-          style={{ '--accordion-image': `url("${accordionImages[index]}")` }}
+          style={{ '--accordion-image': `url("${accordionImages[index]}")`, '--card-phase':`${index * -1.7}s` }}
         >
           <button type="button" className="facts-accordion-select" onFocus={() => setActiveIndex(index)} onClick={() => { setActiveIndex(index); setExploring(true) }} onKeyDown={event => {
             if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -995,17 +1021,16 @@ export function Facts() {
       </div>
       {exploring && createPortal(
         <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={event => { if (event.target === event.currentTarget) setExploring(false) }}>
-          <section className={`facts-modal-card is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${fieldGuide && kind !== 'youtube' ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
+          <section className={`facts-modal-card is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${['x','instagram'].includes(kind) ? ' editorial-room-dialog' : ''}${kind === 'movies' ? ' movie-room-dialog' : ''}${fieldGuide && !['youtube','x','instagram','movies'].includes(kind) ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
             <button type="button" className="facts-modal-close" onClick={() => setExploring(false)} aria-label="Close highlights">×</button>
-            <header><span className="facts-modal-index">{activeFact.eyebrow} / Beyond the CV</span><Scribble>{activeFact.handle}</Scribble><h3>{activeFact.title}</h3><p>{activeFact.text}</p>{activeFact.href && kind !== 'youtube' && <a className="facts-modal-brand" href={activeFact.href} target="_blank" rel="noreferrer" aria-label={activeFact.action}>
+            {kind === 'spotify' ? <header className="music-room-header"><div className="music-room-topline"><span>Beyond the CV <i aria-hidden="true">/</i> Listening room</span><a href={activeFact.href} target="_blank" rel="noreferrer" aria-label="Open SPOTSICK playlist on Spotify"><SpotifyMark size={18}/><span>SPOTSICK</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 17 10-10M7 7h10v10"/></svg></a></div><h3>Music, on repeat.</h3><p>A few favourites. A few finds. All worth a listen.</p></header> : <header><span className="facts-modal-index">{activeFact.eyebrow} / Beyond the CV</span><Scribble>{activeFact.handle}</Scribble><h3>{activeFact.title}</h3><p>{activeFact.text}</p>{activeFact.href && kind !== 'youtube' && <a className="facts-modal-brand" href={activeFact.href} target="_blank" rel="noreferrer" aria-label={activeFact.action}>
               {activeFact.brand === 'spotify' ? <SpotifyMark size={21} /> : activeFact.brand === 'x' ? <XMark /> : activeFact.brand === 'instagram' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> : <span className="facts-modal-brand-icon is-video" aria-hidden="true">▶</span>}
               <span>{activeFact.brand === 'spotify' ? 'SPOTSICK on Spotify' : activeFact.brand === 'youtube' ? 'EchoPlex FPS on YouTube' : activeFact.brand === 'x' ? '@isharik99 on X' : '@purelyvisual_ on Instagram'} <i aria-hidden="true">↗</i></span>
-            </a>}</header>
+            </a>}</header>}
             {kind === 'spotify' ? <MusicCassetteExperience samples={activeFact.samples} />
               : kind === 'youtube' ? <GamingRoom games={arrangedGameShelf} clips={activeFact.samples} onPreview={setPreviewSample} />
-              : kind === 'movies' ? <MovieShelf samples={activeFact.samples} />
-              : kind === 'x' ? <Web3DominoGallery samples={activeFact.samples} />
-              : kind === 'instagram' ? <PhotoLiftGallery samples={activeFact.samples} onPreview={setPreviewSample} />
+              : kind === 'movies' ? <MovieRoom samples={activeFact.samples} />
+              : ['x','instagram'].includes(kind) ? <EditorialRoom key={kind} mode={kind} samples={activeFact.samples} articles={web3Articles} onPreview={setPreviewSample} />
               : <FieldGuideSamples kind={kind} samples={activeFact.samples} onPreview={setPreviewSample} />}
           </section>
           {previewSample && (

@@ -467,12 +467,12 @@
   position: absolute;
   z-index: -1;
   inset: -6px;
-  background: url('/images/beyond-landscape.png') center 60% / cover no-repeat;
+  background: url('/images/beyond-cv-pattern.webp') center 56% / cover no-repeat;
   filter: blur(2px);
-  opacity: .43;
+  opacity: .5;
   pointer-events: none;
 }
-:root[data-theme='dark'] #beyond-cv.facts-sheet::before { opacity: .2; }
+:root[data-theme='dark'] #beyond-cv.facts-sheet::before { opacity: .32; }
 #beyond-cv .facts-heading { position: relative; }
 #beyond-cv .facts-carousel { gap: 16px 23px; }
 #beyond-cv .facts-stage {
@@ -988,3 +988,23 @@
   #beyond-cv .facts-note { grid-column: 1; grid-row: 1; justify-self: start; max-width: none; margin: 0; text-align: left; }
   #beyond-cv .facts-accordion { height: min(66svh, 540px); }
 }
+/* A slow, composited wave keeps the familiar five-panel layout intact. */
+#beyond-cv .facts-accordion { perspective:1400px; overflow:visible; }
+#beyond-cv .facts-accordion-card { transform-origin:center; backface-visibility:hidden; animation:interest-card-wave 6s ease-in-out infinite; animation-delay:var(--card-phase); animation-play-state:paused; transition:flex-grow 280ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease-out; }
+#beyond-cv .facts-accordion[data-motion='running'] .facts-accordion-card { animation-play-state:running; }
+#beyond-cv .facts-accordion[data-auto='true'] .facts-accordion-card { transition:flex-grow 700ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease-out; }
+@keyframes interest-card-wave { 0%,100% { transform:rotateY(-9deg); } 50% { transform:rotateY(9deg); } }
+@media(max-width:720px) { #beyond-cv .facts-accordion { perspective:1800px; } }
+@media(prefers-reduced-motion:reduce) { #beyond-cv .facts-accordion-card { animation:none; transform:none; transition:none; } }
+/* Bright paper and stronger ink keep the patterned stage readable in light mode. */
+:root:not([data-theme='dark']) #beyond-cv.facts-sheet::before { filter:invert(1) contrast(1.1) blur(1.5px); opacity:.8; }
+#beyond-cv .facts-heading p { color:color-mix(in srgb,var(--ink) 88%,var(--paper)); }
+#beyond-cv .facts-note { color:color-mix(in srgb,var(--blue) 72%,var(--ink)); }
+:root:not([data-theme='dark']) #beyond-cv .facts-heading h2 em { color:color-mix(in srgb,var(--blue) 72%,var(--ink)); }
+/* Keep the source pattern's dark appearance in either portfolio theme. */
+:root[data-theme] #beyond-cv.facts-sheet { background:var(--charcoal-2); color:var(--chalk); border-top:0; }
+:root[data-theme] #beyond-cv.facts-sheet::before { filter:blur(2px); opacity:.32; }
+#beyond-cv.facts-sheet::after { content:''; position:absolute; z-index:-1; top:0; left:0; right:0; height:clamp(80px,14svh,150px); pointer-events:none; background:linear-gradient(to bottom,var(--paper),color-mix(in srgb,var(--paper) 65%,transparent) 26%,transparent); }
+:root[data-theme] #beyond-cv .facts-heading h2 { color:var(--chalk); }
+:root[data-theme] #beyond-cv .facts-heading h2 em,:root[data-theme] #beyond-cv .facts-note { color:var(--blue); }
+:root[data-theme] #beyond-cv .facts-heading p { color:color-mix(in srgb,var(--chalk) 88%,var(--charcoal-2)); }
