@@ -4,6 +4,7 @@ import { About, Cover, Education, Experience, Facts, Footer, Projects, Skills, T
 import Preloader from './components/Preloader'
 import CreativeWork from './components/CreativeWork'
 import './components/more-soon.css'
+import { warmGameScenes } from './utils/gameSceneCache'
 
 const ScribbleStorm404 = lazy(() => import('./components/ui/scribble-storm-404.jsx'))
 
@@ -12,6 +13,7 @@ export default function App() {
   const [moreSoon, setMoreSoon] = useState(() => window.location.pathname.replace(/\/$/, '') === '/more-soon')
   const [ready, setReady] = useState(() => window.location.pathname.replace(/\/$/, '') === '/more-soon')
   const finishLoading = useCallback(() => setReady(true), [])
+  useEffect(() => { warmGameScenes() }, [])
   const navigatePage = useCallback((event, next) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()

@@ -10,12 +10,13 @@ import ContributionSkyline from './ui/ContributionSkyline'
 import KineticGridBackground from './ui/KineticGridBackground'
 import FactsMediaPreview, { SpotifyMark } from './ui/FactsMediaPreview'
 import MusicCassetteExperience from './ui/MusicCassetteExperience'
+import GamingRoom from './GamingRoom'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
 import { credentials, experiences, profile, projects, skillGroups } from '../data'
 import { playUiSound } from '../utils/uiSound'
-import './gaming-shelf.css'
+
 import './field-guide.css'
 import './education-signal.css'
 
@@ -750,107 +751,6 @@ function MovieShelf({ samples }) {
   </div>
 }
 
-function GamingShelf({ clips, onPreview }) {
-  const hideTimer = useRef(null)
-  const rail = useRef(null)
-  const railPaused = useRef(false)
-  const railDrag = useRef(null)
-  const suppressRailClick = useRef(false)
-  const [gameDetail, setGameDetail] = useState(null)
-  useEffect(() => {
-    const node = rail.current
-    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    let frame = 0
-    let previous = 0
-    let remainder = 0
-    let lap = 0
-    const measure = () => { lap = (node.scrollWidth + (Number.parseFloat(getComputedStyle(node).columnGap) || 0)) / 2 }
-    measure()
-    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
-    resize?.observe(node)
-    if (!resize) window.addEventListener('resize', measure)
-    const advance = now => {
-      if (previous && !railPaused.current && lap) {
-        remainder += Math.min(48, now - previous) * .055
-        const step = Math.floor(remainder)
-        if (step) {
-          node.scrollLeft = (node.scrollLeft + step) % lap
-          remainder -= step
-        }
-      }
-      previous = now
-      frame = requestAnimationFrame(advance)
-    }
-    frame = requestAnimationFrame(advance)
-    return () => { cancelAnimationFrame(frame); resize?.disconnect(); if (!resize) window.removeEventListener('resize', measure) }
-  }, [])
-  const browseGames = direction => {
-    const node = rail.current
-    if (!node) return
-    const lap = node.scrollWidth / 2
-    if (direction < 0 && node.scrollLeft < 190) node.scrollLeft += lap
-    node.scrollLeft += direction * 190
-    if (node.scrollLeft >= lap) node.scrollLeft -= lap
-  }
-  const revealGame = game => {
-    clearTimeout(hideTimer.current)
-    setGameDetail({ game, visible: true })
-  }
-  const hideGame = () => {
-    setGameDetail(detail => detail ? { ...detail, visible: false } : null)
-    clearTimeout(hideTimer.current)
-    hideTimer.current = setTimeout(() => setGameDetail(null), 190)
-  }
-  useEffect(() => () => clearTimeout(hideTimer.current), [])
-  const renderGame = (game, index) => (
-    <li key={`${game.title}-${index}`} className="game-library-tile" aria-hidden={index >= arrangedGameShelf.length ? 'true' : undefined}>
-      <a href={game.href} target="_blank" rel="noreferrer" tabIndex={index >= arrangedGameShelf.length ? -1 : 0} onMouseEnter={() => { railPaused.current = true; revealGame(game) }} onMouseLeave={() => { hideGame(); railPaused.current = false }} onFocus={() => { railPaused.current = true; revealGame(game) }} onBlur={() => { hideGame(); railPaused.current = false }} onTouchStart={event => { event.preventDefault(); railPaused.current = true; revealGame(game); hideTimer.current = setTimeout(() => { hideGame(); railPaused.current = false }, 2600) }}>
-        <img className="game-library-cover" src={game.image} alt="" decoding="async" />
-        <span>{game.title}</span>
-      </a>
-    </li>
-  )
-
-  return (
-    <div className="game-library">
-      <div className="game-library-meta">
-        <h4>Game library</h4>
-        <nav className="game-library-links" aria-label="Gaming profiles">
-          <a href="https://steamcommunity.com/search/users/?text=isharik99" target="_blank" rel="noreferrer"><span className="game-link-icon is-steam"><img src="/logos/brand-steam.svg" alt="" /></span><span className="game-link-label">Steam · iSharik99</span></a>
-          <a href="https://tracker.gg/valorant/search?query=Echoplex" target="_blank" rel="noreferrer"><span className="game-link-icon is-valorant"><img src="/logos/brand-valorant.svg" alt="" /></span><span className="game-link-label">Valorant · Echoplex</span></a>
-          <a href="https://www.youtube.com/@echoplexfps" target="_blank" rel="noreferrer"><span className="game-link-icon is-youtube"><img src="/logos/brand-youtube.svg" alt="" /></span><span className="game-link-label">EchoPlex FPS on YouTube</span></a>
-        </nav>
-      </div>
-      <div className="game-library-panel">
-      <div className="game-rail-heading"><span>On the shelf <i aria-hidden="true">↝</i></span><div><button type="button" aria-label="Previous games" onClick={() => browseGames(-1)}>←</button><button type="button" aria-label="Next games" onClick={() => browseGames(1)}>→</button></div></div>
-      <ul className="game-library-rail" ref={rail} aria-label="Scrolling game library" onPointerEnter={() => { railPaused.current = true }} onPointerLeave={() => { railPaused.current = false }} onFocusCapture={() => { railPaused.current = true }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) railPaused.current = false }}
-        onPointerDown={event => { if (event.pointerType !== 'mouse' || event.button !== 0) return; railDrag.current = { x: event.clientX, scroll: rail.current.scrollLeft, moved: false }; railPaused.current = true }}
-        onPointerMove={event => { if (!railDrag.current) return; const distance = event.clientX - railDrag.current.x; if (Math.abs(distance) > 5 && !railDrag.current.moved) { railDrag.current.moved = true; event.currentTarget.setPointerCapture(event.pointerId) } if (railDrag.current.moved) rail.current.scrollLeft = railDrag.current.scroll - distance }}
-        onPointerUp={event => { if (!railDrag.current) return; suppressRailClick.current = railDrag.current.moved; railDrag.current = null; railPaused.current = false; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}
-        onPointerCancel={() => { railDrag.current = null; railPaused.current = false }}
-        onClickCapture={event => { if (suppressRailClick.current) { event.stopPropagation(); event.preventDefault(); suppressRailClick.current = false } }}>
-        {[...arrangedGameShelf, ...arrangedGameShelf].map(renderGame)}
-      </ul>
-      <div className="game-clips-heading">From the game room <span>three moments on YouTube</span></div>
-      <ul className="game-library-clips" aria-label="Valorant clips">
-        {clips.map(clip => (
-          <li key={clip.videoId}>
-            <button type="button" aria-haspopup="dialog" onClick={() => onPreview(clip)}>
-              <span className="game-clip-art">
-                <img src={clip.image} alt="" decoding="async" />
-                <span className="game-clip-play" aria-hidden="true">▶</span>
-              </span>
-              <span className="game-clip-caption">{clip.label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      </div>
-      {gameDetail && createPortal(<div className="game-library-detail" data-visible={gameDetail.visible} aria-hidden="true"><div className="game-library-detail-card"><img src={gameDetail.game.image} alt="" /><div><span>{gameDetail.game.genre}</span><strong>{gameDetail.game.title}</strong><p>{gameNote(gameDetail.game)}</p></div></div></div>, document.body)}
-    </div>
-  )
-}
-
 const fieldGuides = {
   youtube: { cover: 'Gameplay & game shelf', action: 'View clips and games' },
   x: { cover: 'Ecosystem field notes', action: 'Read the dispatches' },
@@ -1095,14 +995,14 @@ export function Facts() {
       </div>
       {exploring && createPortal(
         <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={event => { if (event.target === event.currentTarget) setExploring(false) }}>
-          <section className={`facts-modal-card is-${kind}${fieldGuide ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
+          <section className={`facts-modal-card is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${fieldGuide && kind !== 'youtube' ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
             <button type="button" className="facts-modal-close" onClick={() => setExploring(false)} aria-label="Close highlights">×</button>
             <header><span className="facts-modal-index">{activeFact.eyebrow} / Beyond the CV</span><Scribble>{activeFact.handle}</Scribble><h3>{activeFact.title}</h3><p>{activeFact.text}</p>{activeFact.href && kind !== 'youtube' && <a className="facts-modal-brand" href={activeFact.href} target="_blank" rel="noreferrer" aria-label={activeFact.action}>
               {activeFact.brand === 'spotify' ? <SpotifyMark size={21} /> : activeFact.brand === 'x' ? <XMark /> : activeFact.brand === 'instagram' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> : <span className="facts-modal-brand-icon is-video" aria-hidden="true">▶</span>}
               <span>{activeFact.brand === 'spotify' ? 'SPOTSICK on Spotify' : activeFact.brand === 'youtube' ? 'EchoPlex FPS on YouTube' : activeFact.brand === 'x' ? '@isharik99 on X' : '@purelyvisual_ on Instagram'} <i aria-hidden="true">↗</i></span>
             </a>}</header>
             {kind === 'spotify' ? <MusicCassetteExperience samples={activeFact.samples} />
-              : kind === 'youtube' ? <GamingShelf clips={activeFact.samples} onPreview={setPreviewSample} />
+              : kind === 'youtube' ? <GamingRoom games={arrangedGameShelf} clips={activeFact.samples} onPreview={setPreviewSample} />
               : kind === 'movies' ? <MovieShelf samples={activeFact.samples} />
               : kind === 'x' ? <Web3DominoGallery samples={activeFact.samples} />
               : kind === 'instagram' ? <PhotoLiftGallery samples={activeFact.samples} onPreview={setPreviewSample} />
