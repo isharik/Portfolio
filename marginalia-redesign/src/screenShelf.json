@@ -208,5 +208,292 @@
     "kind": "TV",
     "image": "/images/shelf-black-mirror.webp",
     "href": "https://www.themoviedb.org/tv/42009-black-mirror"
+  },
+  {
+    "title": "Timecrimes",
+    "genre": "Action",
+    "kind": "Film",
+    "image": "/images/shelf-timecrimes.webp",
+    "href": "https://www.rottentomatoes.com/m/time_crimes"
+  },
+  {
+    "title": "Upstream Color",
+    "genre": "Drama",
+    "kind": "Film",
+    "image": "/images/shelf-upstream-color.webp",
+    "href": "https://www.rottentomatoes.com/m/upstream_color"
+  },
+  {
+    "title": "The Man from Earth",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-the-man-from-earth.webp",
+    "href": "https://www.rottentomatoes.com/m/the_man_from_earth"
+  },
+  {
+    "title": "The Quiet Earth",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-the-quiet-earth.webp",
+    "href": "https://www.rottentomatoes.com/m/quiet_earth"
+  },
+  {
+    "title": "Gattaca",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-gattaca.webp",
+    "href": "https://www.rottentomatoes.com/m/gattaca"
+  },
+  {
+    "title": "Dark City",
+    "genre": "Fantasy",
+    "kind": "Film",
+    "image": "/images/shelf-dark-city.webp",
+    "href": "https://www.rottentomatoes.com/m/dark_city"
+  },
+  {
+    "title": "Ex Machina",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-ex-machina.webp",
+    "href": "https://www.rottentomatoes.com/m/ex_machina"
+  },
+  {
+    "title": "Children of Men",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-children-of-men.webp",
+    "href": "https://www.rottentomatoes.com/m/children_of_men"
+  },
+  {
+    "title": "La Jetée",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-la-jetee.webp",
+    "href": "https://www.rottentomatoes.com/m/la_jetee"
+  },
+  {
+    "title": "Under the Skin",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-under-the-skin.webp",
+    "href": "https://www.rottentomatoes.com/m/under_the_skin_2013"
+  },
+  {
+    "title": "After Yang",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-after-yang.webp",
+    "href": "https://www.rottentomatoes.com/m/after_yang"
+  },
+  {
+    "title": "Beyond the Infinite Two Minutes",
+    "genre": "Comedy",
+    "kind": "Film",
+    "image": "/images/shelf-beyond-the-infinite-two-minutes.webp",
+    "href": "https://www.rottentomatoes.com/m/beyond_the_infinite_two_minutes"
+  },
+  {
+    "title": "The Innocents",
+    "genre": "Horror",
+    "kind": "Film",
+    "image": "/images/shelf-the-innocents.webp",
+    "href": "https://www.rottentomatoes.com/m/the_innocents_2021"
+  },
+  {
+    "title": "The Wailing",
+    "genre": "Mystery & Thriller",
+    "kind": "Film",
+    "image": "/images/shelf-the-wailing.webp",
+    "href": "https://www.rottentomatoes.com/m/the_wailing"
+  },
+  {
+    "title": "Burning",
+    "genre": "Mystery & Thriller",
+    "kind": "Film",
+    "image": "/images/shelf-burning.webp",
+    "href": "https://www.rottentomatoes.com/m/burning_2018"
+  },
+  {
+    "title": "Cure",
+    "genre": "Crime",
+    "kind": "Film",
+    "image": "/images/shelf-cure.webp",
+    "href": "https://www.rottentomatoes.com/m/cure_1997"
+  },
+  {
+    "title": "Paprika",
+    "genre": "Science fiction",
+    "kind": "Film",
+    "image": "/images/shelf-paprika.webp",
+    "href": "https://www.rottentomatoes.com/m/paprika"
+  },
+  {
+    "title": "Patriot",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-patriot.webp",
+    "href": "https://www.rottentomatoes.com/tv/patriot"
+  },
+  {
+    "title": "Rectify",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-rectify.webp",
+    "href": "https://www.rottentomatoes.com/tv/rectify"
+  },
+  {
+    "title": "Halt and Catch Fire",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-halt-and-catch-fire.webp",
+    "href": "https://www.rottentomatoes.com/tv/halt_and_catch_fire"
+  },
+  {
+    "title": "The Bureau",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-the-bureau.webp",
+    "href": "https://www.rottentomatoes.com/tv/the_bureau"
+  },
+  {
+    "title": "Detectorists",
+    "genre": "Comedy",
+    "kind": "TV",
+    "image": "/images/shelf-detectorists.webp",
+    "href": "https://www.rottentomatoes.com/tv/detectorists"
+  },
+  {
+    "title": "Scavengers Reign",
+    "genre": "Adventure",
+    "kind": "TV",
+    "image": "/images/shelf-scavengers-reign.webp",
+    "href": "https://www.rottentomatoes.com/tv/scavengers_reign"
+  },
+  {
+    "title": "Lodge 49",
+    "genre": "Comedy",
+    "kind": "TV",
+    "image": "/images/shelf-lodge-49.webp",
+    "href": "https://www.rottentomatoes.com/tv/lodge_49"
+  },
+  {
+    "title": "The Knick",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-the-knick.webp",
+    "href": "https://www.rottentomatoes.com/tv/the_knick"
+  },
+  {
+    "title": "Hannibal",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-hannibal.webp",
+    "href": "https://www.rottentomatoes.com/tv/hannibal"
+  },
+  {
+    "title": "The Terror",
+    "genre": "History",
+    "kind": "TV",
+    "image": "/images/shelf-the-terror.webp",
+    "href": "https://www.rottentomatoes.com/tv/the_terror"
+  },
+  {
+    "title": "Person of Interest",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-person-of-interest.webp",
+    "href": "https://www.rottentomatoes.com/tv/person_of_interest"
+  },
+  {
+    "title": "Fringe",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-fringe.webp",
+    "href": "https://www.rottentomatoes.com/tv/fringe"
+  },
+  {
+    "title": "12 Monkeys",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-12-monkeys.webp",
+    "href": "https://www.rottentomatoes.com/tv/12_monkeys"
+  },
+  {
+    "title": "Mr Inbetween",
+    "genre": "Comedy",
+    "kind": "TV",
+    "image": "/images/shelf-mr-inbetween.webp",
+    "href": "https://www.rottentomatoes.com/tv/mr_inbetween"
+  },
+  {
+    "title": "Reservation Dogs",
+    "genre": "Comedy",
+    "kind": "TV",
+    "image": "/images/shelf-reservation-dogs.webp",
+    "href": "https://www.rottentomatoes.com/tv/reservation_dogs"
+  },
+  {
+    "title": "Somebody Somewhere",
+    "genre": "Comedy",
+    "kind": "TV",
+    "image": "/images/shelf-somebody-somewhere.webp",
+    "href": "https://www.rottentomatoes.com/tv/somebody_somewhere"
+  },
+  {
+    "title": "My Brilliant Friend",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-my-brilliant-friend.webp",
+    "href": "https://www.rottentomatoes.com/tv/my_brilliant_friend"
+  },
+  {
+    "title": "The Americans",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-the-americans.webp",
+    "href": "https://www.rottentomatoes.com/tv/the_americans"
+  },
+  {
+    "title": "Giri/Haji",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-giri-haji.webp",
+    "href": "https://www.rottentomatoes.com/tv/giri_haji"
+  },
+  {
+    "title": "Pachinko",
+    "genre": "History",
+    "kind": "TV",
+    "image": "/images/shelf-pachinko.webp",
+    "href": "https://www.rottentomatoes.com/tv/pachinko"
+  },
+  {
+    "title": "Slow Horses",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-slow-horses.webp",
+    "href": "https://www.rottentomatoes.com/tv/slow_horses"
+  },
+  {
+    "title": "Black Bird",
+    "genre": "Crime",
+    "kind": "TV",
+    "image": "/images/shelf-black-bird.webp",
+    "href": "https://www.rottentomatoes.com/tv/black_bird"
+  },
+  {
+    "title": "Years and Years",
+    "genre": "Drama",
+    "kind": "TV",
+    "image": "/images/shelf-years-and-years.webp",
+    "href": "https://www.rottentomatoes.com/tv/years_and_years"
+  },
+  {
+    "title": "Pantheon",
+    "genre": "Science fiction",
+    "kind": "TV",
+    "image": "/images/shelf-pantheon.webp",
+    "href": "https://www.rottentomatoes.com/tv/pantheon"
   }
 ]

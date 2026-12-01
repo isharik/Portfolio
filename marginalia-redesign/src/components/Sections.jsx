@@ -880,9 +880,6 @@ export function Facts() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [exploring, setExploring] = useState(false)
   const [previewSample, setPreviewSample] = useState(null)
-  const [motionReady, setMotionReady] = useState(false)
-  const [cardsHovered, setCardsHovered] = useState(false)
-  const [cardsFocused, setCardsFocused] = useState(false)
   const factsRef = useRef(null)
   const pointerRef = useRef({ x: null, y: null })
   const personalFacts = useMemo(() => [
@@ -952,23 +949,6 @@ export function Facts() {
   const activeFact = personalFacts[activeIndex]
   const kind = activeFact.brand || activeFact.artwork
   const fieldGuide = fieldGuides[kind]
-  const cardsOrbiting = motionReady && !cardsFocused && !exploring
-  const cardsMoving = cardsOrbiting && !cardsHovered
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let visible = false
-    const sync = () => setMotionReady(visible && !document.hidden && !preference.matches)
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }, { threshold:.2 })
-    observer.observe(factsRef.current)
-    preference.addEventListener('change',sync)
-    document.addEventListener('visibilitychange',sync)
-    return () => { observer.disconnect(); preference.removeEventListener('change',sync); document.removeEventListener('visibilitychange',sync) }
-  },[])
-  useEffect(() => {
-    if(!cardsMoving)return
-    const timer = window.setInterval(() => setActiveIndex(index => (index + 1) % personalFacts.length),4800)
-    return () => window.clearInterval(timer)
-  },[cardsMoving,personalFacts.length])
   useEffect(() => warmImagesNear(factsRef.current, personalFacts.map(fact => fact.background)), [])
   useEffect(() => warmImagesNear(factsRef.current, [
     '/images/web3-feature-beyond-hype.webp', '/images/web3-feature-apt.webp', '/images/web3-feature-pulse-os.webp',
@@ -988,19 +968,19 @@ export function Facts() {
         <Scribble className="facts-note">the things that never fit on a CV ↘</Scribble>
         <Reveal className="facts-heading"><h2>Beyond the <em>CV</em></h2><div className="ink-underline" /><p>A glimpse into what drives me — beyond work, beyond code.</p></Reveal>
       </div>
-      <div className="facts-accordion" aria-label="Beyond the CV interests" data-motion={cardsOrbiting?'running':'paused'} data-auto={cardsMoving?'true':'false'} onPointerEnter={event=>{if(event.pointerType!=='touch')setCardsHovered(true)}} onFocusCapture={()=>setCardsFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setCardsFocused(false)}} onPointerMove={event => {
+      <div className="facts-accordion" aria-label="Beyond the CV interests" onPointerMove={event => {
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
         const previous = pointerRef.current
         if (previous.x !== null && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 6) return
         pointerRef.current = { x: event.clientX, y: event.clientY }
         const card = event.target.closest('.facts-accordion-card')
         if (card) setActiveIndex(Number(card.dataset.index))
-      }} onPointerLeave={() => { pointerRef.current = { x: null, y: null }; setCardsHovered(false) }}>
+      }} onPointerLeave={() => { pointerRef.current = { x: null, y: null } }}>
         {personalFacts.map((fact, index) => <div
           key={fact.title}
           data-index={index}
           className={`facts-accordion-card is-${fact.brand || fact.artwork}${activeIndex === index ? ' is-active' : ''}`}
-          style={{ '--accordion-image': `url("${accordionImages[index]}")`, '--card-phase':`${index * -1.7}s` }}
+          style={{ '--accordion-image': `url("${accordionImages[index]}")` }}
         >
           <button type="button" className="facts-accordion-select" onFocus={() => setActiveIndex(index)} onClick={() => { setActiveIndex(index); setExploring(true) }} onKeyDown={event => {
             if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {

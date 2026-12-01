@@ -1,26 +1,80 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './movie-room.css'
 
-function OutwardArrow() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 17 10-10M7 7h10v10"/></svg>
+function Arrow({ direction }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={direction==='back'?'M19 12H5m6-6-6 6 6 6':direction==='next'?'M5 12h14m-6-6 6 6-6 6':'m7 17 10-10M7 7h10v10'}/></svg>
+}
+
+function ScreenPane({ items, kind }) {
+  const [index, setIndex] = useState(0)
+  const [instant, setInstant] = useState(false)
+  const root = useRef(null)
+  const [compact, setCompact] = useState(()=>window.matchMedia('(max-width:650px)').matches)
+  const pageSize = compact ? 14 : 16
+  const page = Math.floor(index / pageSize)
+  const visibleItems = Array.from({length:Math.min(items.length,pageSize)},(_,offset)=>{const position=(page*pageSize+offset)%items.length;return {entry:items[position],position}})
+  useEffect(()=>{
+    const query=window.matchMedia('(max-width:650px)')
+    const sync=()=>setCompact(query.matches)
+    query.addEventListener('change',sync)
+    return()=>query.removeEventListener('change',sync)
+  },[])
+  const wheel = useRef({total:0,last:0})
+  const focusRequest = useRef(null)
+  useEffect(()=>{
+    if(focusRequest.current===null)return
+    root.current.querySelector(`[data-poster-index="${focusRequest.current}"]`)?.focus({preventScroll:true})
+    focusRequest.current=null
+  },[index,pageSize])
+  const current = useRef(index)
+  current.current = index
+  const item = items[index]
+  const select = (next, keyboard = false) => {
+    setInstant(keyboard)
+    setIndex((next + items.length) % items.length)
+  }
+  useEffect(()=>{
+    const node=root.current
+    const browse=event=>{
+      if(event.ctrlKey)return
+      event.preventDefault()
+      const state=wheel.current, now=performance.now()
+      if(now-state.last<320)return
+      if(now-state.last>650)state.total=0
+      state.total+=Math.abs(event.deltaY)>Math.abs(event.deltaX)?event.deltaY:event.deltaX
+      if(Math.abs(state.total)<35)return
+      select(current.current+Math.sign(state.total))
+      state.total=0;state.last=now
+    }
+    node.addEventListener('wheel',browse,{passive:false})
+    return()=>node.removeEventListener('wheel',browse)
+  },[items.length])
+  return <section ref={root} className="mr-pane" data-kind={kind} aria-label={kind==='Film'?'Films':'TV shows'} onKeyDown={event=>{
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault()
+      const next=(index+(event.key==='ArrowRight'?1:-1)+items.length)%items.length
+      focusRequest.current=next
+      select(next,true)
+    }
+  }}>
+    <div className="mr-pane-heading"><h4>{kind==='Film'?'Films':'TV shows'}</h4><div role="group" aria-label={kind==='Film'?'Browse films':'Browse TV shows'}><button type="button" aria-label={kind==='Film'?'Previous film':'Previous TV show'} onClick={event=>select(index-1,event.detail===0)}><Arrow direction="back"/></button><button type="button" aria-label={kind==='Film'?'Next film':'Next TV show'} onClick={event=>select(index+1,event.detail===0)}><Arrow direction="next"/></button></div></div>
+    <div className="mr-feature">
+      <div className="mr-feature-art"><img key={item.image} className={instant?'is-instant':''} src={item.image} alt={`${item.title} poster`}/></div>
+      <div className="mr-feature-copy" aria-live="polite"><span className="mr-kicker">In focus</span><h5>{item.title}</h5><p>{item.genre}</p><a href={item.href} target="_blank" rel="noreferrer">Explore this {kind==='TV'?'series':'film'} <Arrow/></a></div>
+    </div>
+    <div className="mr-grid" aria-label={kind==='Film'?'Choose a film':'Choose a TV show'}>{visibleItems.map(({entry,position:i})=><button key={entry.title} data-poster-index={i} className={`mr-poster${i===index?' is-selected':''}`} type="button" title={entry.title} aria-label={`View ${entry.title}, ${kind==='TV'?'TV series':'film'}`} aria-pressed={i===index} onClick={event=>select(i,event.detail===0)}><img src={entry.image} alt="" decoding="async"/></button>)}</div>
+    {items.length>pageSize&&<div className="mr-shelf-navigation" role="group" aria-label={kind==='Film'?'Browse film posters':'Browse television posters'}><button type="button" aria-label={kind==='Film'?'Previous film posters':'Previous TV posters'} onClick={event=>select(((page-1+Math.ceil(items.length/pageSize))%Math.ceil(items.length/pageSize))*pageSize,event.detail===0)}><Arrow direction="back"/>Back</button><button type="button" aria-label={kind==='Film'?'Next film posters':'Next TV posters'} onClick={event=>select(((page+1)%Math.ceil(items.length/pageSize))*pageSize,event.detail===0)}>More {kind==='Film'?'films':'series'}<Arrow direction="next"/></button></div>}
+  </section>
 }
 
 export default function MovieRoom({ samples }) {
-  const [filter, setFilter] = useState('All')
-  const [selected, setSelected] = useState(samples[0])
-  const [instant, setInstant] = useState(false)
+  const [phoneShelf, setPhoneShelf] = useState('Film')
   const root = useRef(null)
-  const items = useMemo(()=>samples.filter(item=>filter==='All'||item.kind===(filter==='Films'?'Film':'TV')),[samples,filter])
-  const choose = (item, keyboard = false) => { setInstant(keyboard); setSelected(item) }
-  const changeFilter = (next, keyboard) => {
-    setFilter(next)
-    const first = samples.find(item=>next==='All'||item.kind===(next==='Films'?'Film':'TV'))
-    if(first)choose(first,keyboard)
-  }
+  const films = useMemo(()=>samples.filter(item=>item.kind==='Film'),[samples])
+  const series = useMemo(()=>samples.filter(item=>item.kind==='TV'),[samples])
   useEffect(()=>{
     samples.forEach(item=>{const image=new Image();image.src=item.image})
-    const card=root.current.closest('.facts-modal-card')
-    const previous=document.activeElement
+    const card=root.current.closest('.facts-modal-card'), previous=document.activeElement
     card.querySelector('.facts-modal-close')?.focus({preventScroll:true})
     const trap=event=>{
       if(event.key!=='Tab')return
@@ -31,18 +85,11 @@ export default function MovieRoom({ samples }) {
     card.addEventListener('keydown',trap)
     return()=>{card.removeEventListener('keydown',trap);previous?.focus({preventScroll:true})}
   },[samples])
-
-  return <div ref={root} className="movie-room">
-    <div className="mr-topline"><span>Beyond the CV</span><span>Movies & TV <i aria-hidden="true"/> The screening room</span></div>
-    <div className="mr-heading"><h3>Stories that stay with you.</h3><p>Strange worlds, sharp stories, and the ones I keep returning to.</p></div>
-    <div className="mr-toolbar"><div className="mr-filters" role="group" aria-label="Filter the screen shelf">{['All','Films','TV'].map(value=><button key={value} type="button" aria-pressed={filter===value} onClick={event=>changeFilter(value,event.detail===0)}>{value}<span>{samples.filter(item=>value==='All'||item.kind===(value==='Films'?'Film':'TV')).length}</span></button>)}</div><span>Select a poster to take a closer look.</span></div>
-    <div className="mr-layout">
-      <section className="mr-feature" aria-label="Selected title">
-        <div className="mr-feature-art"><img key={selected.image} className={instant?'is-instant':''} src={selected.image} alt={`${selected.title} poster`} /></div>
-        <div className="mr-feature-copy" aria-live="polite"><span className="mr-kicker">In focus <i aria-hidden="true">/</i> {selected.kind==='TV'?'TV series':'Film'}</span><h4>{selected.title}</h4><p>{selected.genre}</p><a href={selected.href} target="_blank" rel="noreferrer">Explore this {selected.kind==='TV'?'series':'film'} <OutwardArrow/></a></div>
-      </section>
-      <div className="mr-catalog" role="region" aria-label="Browse movie and TV posters" tabIndex={0}><div className="mr-grid">{items.map((item,index)=><button type="button" key={item.title} className={`mr-poster${selected.title===item.title?' is-selected':''}`} aria-pressed={selected.title===item.title} aria-label={`View ${item.title}, ${item.kind==='TV'?'TV series':'film'}`} onClick={event=>choose(item,event.detail===0)}><span className="mr-poster-art"><img src={item.image} alt="" decoding="async" loading={index<8?'eager':'lazy'}/><span aria-hidden="true"><OutwardArrow/></span></span><strong>{item.title}</strong><small>{item.genre}</small></button>)}</div></div>
-    </div>
-    <footer className="mr-footer"><span>{String(samples.length).padStart(2,'0')} titles <i aria-hidden="true">·</i> A personal screen shelf</span><span>Film and series details on TMDB <OutwardArrow/></span></footer>
+  return <div ref={root} className="movie-room" data-phone-shelf={phoneShelf}>
+    <div className="mr-topline"><span>Beyond the CV</span><span>Off the clock</span></div>
+    <div className="mr-heading"><div><h3>The screening room.</h3><p>Offbeat films. Unforgettable series.</p></div><div className="mr-header-posters" aria-hidden="true">{[films[0],films[2],series[0]].map(entry=><img key={entry.title} src={entry.image} alt=""/>)}</div></div>
+    <div className="mr-phone-shelves" role="group" aria-label="Choose a screen shelf"><button type="button" aria-pressed={phoneShelf==='Film'} onClick={()=>setPhoneShelf('Film')}>Films</button><button type="button" aria-pressed={phoneShelf==='TV'} onClick={()=>setPhoneShelf('TV')}>TV shows</button></div>
+    <div className="mr-layout"><ScreenPane items={films} kind="Film"/><ScreenPane items={series} kind="TV"/></div>
+    <footer className="mr-footer"><span>Scroll a pane or select a poster to explore.</span><span>Browse beyond the obvious.</span></footer>
   </div>
 }
