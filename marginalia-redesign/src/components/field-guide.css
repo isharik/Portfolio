@@ -462,17 +462,6 @@
   background: var(--paper);
   isolation: isolate;
 }
-#beyond-cv.facts-sheet::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -6px;
-  background: url('/images/beyond-cv-pattern.webp') center 56% / cover no-repeat;
-  filter: blur(2px);
-  opacity: .5;
-  pointer-events: none;
-}
-:root[data-theme='dark'] #beyond-cv.facts-sheet::before { opacity: .32; }
 #beyond-cv .facts-heading { position: relative; }
 #beyond-cv .facts-carousel { gap: 16px 23px; }
 #beyond-cv .facts-stage {
@@ -988,15 +977,11 @@
   #beyond-cv .facts-note { grid-column: 1; grid-row: 1; justify-self: start; max-width: none; margin: 0; text-align: left; }
   #beyond-cv .facts-accordion { height: min(66svh, 540px); }
 }
-/* Bright paper and stronger ink keep the patterned stage readable in light mode. */
-:root:not([data-theme='dark']) #beyond-cv.facts-sheet::before { filter:invert(1) contrast(1.1) blur(1.5px); opacity:.8; }
-#beyond-cv .facts-heading p { color:color-mix(in srgb,var(--ink) 88%,var(--paper)); }
-#beyond-cv .facts-note { color:color-mix(in srgb,var(--blue) 72%,var(--ink)); }
-:root:not([data-theme='dark']) #beyond-cv .facts-heading h2 em { color:color-mix(in srgb,var(--blue) 72%,var(--ink)); }
-/* Keep the source pattern's dark appearance in either portfolio theme. */
-:root[data-theme] #beyond-cv.facts-sheet { background:var(--charcoal-2); color:var(--chalk); border-top:0; }
-:root[data-theme] #beyond-cv.facts-sheet::before { filter:blur(2px); opacity:.32; }
-#beyond-cv.facts-sheet::after { content:''; position:absolute; z-index:-1; top:0; left:0; right:0; height:clamp(14px,2.5svh,24px); pointer-events:none; background:linear-gradient(to bottom,var(--paper),transparent); }
-:root[data-theme] #beyond-cv .facts-heading h2 { color:var(--chalk); }
-:root[data-theme] #beyond-cv .facts-heading h2 em,:root[data-theme] #beyond-cv .facts-note { color:var(--blue); }
-:root[data-theme] #beyond-cv .facts-heading p { color:color-mix(in srgb,var(--chalk) 88%,var(--charcoal-2)); }
+/* Universal section surface, shared with Hello and the other paper sections. */
+:root[data-theme] #beyond-cv.facts-sheet { background-color:var(--paper); background-image:var(--paper-texture); background-size:5px 5px; color:var(--ink); border-top:0; }
+#beyond-cv.facts-sheet::before,#beyond-cv.facts-sheet::after { content:none; display:none; }
+#beyond-cv .facts-heading h2 { color:var(--ink); }
+#beyond-cv .facts-heading h2 em,#beyond-cv .facts-note { color:var(--blue); }
+#beyond-cv .facts-heading p { color:var(--soft-ink); }
+:root[data-theme='dark'] #beyond-cv .facts-accordion-card,
+:root[data-theme='dark'] #beyond-cv .facts-accordion-card.is-active { box-shadow:none; }

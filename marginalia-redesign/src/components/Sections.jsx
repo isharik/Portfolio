@@ -13,6 +13,7 @@ import MusicCassetteExperience from './ui/MusicCassetteExperience'
 import GamingRoom from './GamingRoom'
 import EditorialRoom from './EditorialRoom'
 import MovieRoom from './MovieRoom'
+import ArchiveEntrance from './ArchiveEntrance'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
@@ -964,6 +965,7 @@ export function Facts() {
   const accordionLabels = ['Gaming', 'Web3', 'Movies', 'Music', 'Photography']
   return (
     <section ref={factsRef} id="beyond-cv" data-label="Beyond the CV" className="sheet paper-sheet facts-sheet">
+      <ArchiveEntrance sectionRef={factsRef} activeIndex={activeIndex}>
       <div className="facts-intro">
         <Scribble className="facts-note">the things that never fit on a CV ↘</Scribble>
         <Reveal className="facts-heading"><h2>Beyond the <em>CV</em></h2><div className="ink-underline" /><p>A glimpse into what drives me — beyond work, beyond code.</p></Reveal>
@@ -980,7 +982,7 @@ export function Facts() {
           key={fact.title}
           data-index={index}
           className={`facts-accordion-card is-${fact.brand || fact.artwork}${activeIndex === index ? ' is-active' : ''}`}
-          style={{ '--accordion-image': `url("${accordionImages[index]}")` }}
+          style={{ '--accordion-image': `url("${accordionImages[index]}")`, '--archive-card-index':index }}
         >
           <button type="button" className="facts-accordion-select" onFocus={() => setActiveIndex(index)} onClick={() => { setActiveIndex(index); setExploring(true) }} onKeyDown={event => {
             if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -999,6 +1001,7 @@ export function Facts() {
           </span>
         </div>)}
       </div>
+      </ArchiveEntrance>
       {exploring && createPortal(
         <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={event => { if (event.target === event.currentTarget) setExploring(false) }}>
           <section className={`facts-modal-card is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${['x','instagram'].includes(kind) ? ' editorial-room-dialog' : ''}${kind === 'movies' ? ' movie-room-dialog' : ''}${fieldGuide && !['youtube','x','instagram','movies'].includes(kind) ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>

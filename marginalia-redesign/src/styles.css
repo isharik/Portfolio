@@ -10,6 +10,10 @@
 :root {
   --paper: #f4f3ef;
   --paper-2: #ecebe5;
+  --paper-texture: none;
+  --archive-aura-pearl: #bed8ca;
+  --archive-aura-sea: #6d9f93;
+  --archive-aura-depth: #244b68;
   --ink: #222224;
   --soft-ink: #767472;
   --charcoal: #252528;
@@ -31,6 +35,10 @@
 :root[data-theme='dark'] {
   --paper: #070708;
   --paper-2: #0d0d0f;
+  --paper-texture: radial-gradient(rgba(255,255,255,.045) .62px, transparent .62px);
+  --archive-aura-pearl: #c8e1d4;
+  --archive-aura-sea: #7bb5a3;
+  --archive-aura-depth: #345d79;
   --ink: #f0efeb;
   --soft-ink: #aaa9a5;
   --charcoal: #030304;
@@ -62,7 +70,7 @@ button { color: inherit; font: inherit; }
 .sheet, .folio-footer { position: relative; width: 100%; margin-inline: auto; overflow: hidden; }
 .sheet { min-height: 720px; padding: 92px 64px 54px; border-radius: 0 0 6px 6px; }
 .paper-sheet { color: var(--ink); background-color: var(--paper); background-image: none; }
-:root[data-theme='dark'] .paper-sheet { background-image: radial-gradient(rgba(255,255,255,.045) .62px, transparent .62px); background-size: 5px 5px; }
+:root[data-theme='dark'] .paper-sheet { background-image: var(--paper-texture); background-size: 5px 5px; }
 .charcoal-sheet { color: var(--chalk); background-color: var(--charcoal); background-image: radial-gradient(rgba(255,255,255,.055) .65px, transparent .65px); background-size: 4px 4px; }
 .sheet + .sheet { border-top: 1px solid var(--hairline); }
 
