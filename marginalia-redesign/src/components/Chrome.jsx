@@ -23,7 +23,7 @@ function NavIcon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>
 }
 
-export function SiteChrome({ theme, onTheme }) {
+export function SiteChrome({ theme, onTheme, onMoreSoon }) {
   const [active, setActive] = useState('Cover')
   const [open, setOpen] = useState(true)
   const [isScrolledAway, setIsScrolledAway] = useState(false)
@@ -116,6 +116,7 @@ export function SiteChrome({ theme, onTheme }) {
           }} />
         </div>
       </header>
+      <div className={`folio-nav-cluster ${open && !isDormant ? 'is-open' : ''}`}>
       <nav className={`folio-index ${open && !isDormant ? 'is-open' : ''}`} inert={!open || isDormant} aria-label="Portfolio index">
         {sections.map(([id, label, icon]) => (
           <a href={`#${id}`} key={id} aria-label={label} aria-current={active === label ? 'location' : undefined}
@@ -124,6 +125,11 @@ export function SiteChrome({ theme, onTheme }) {
           </a>
         ))}
       </nav>
+      <a className="more-soon-link" href="/more-soon" aria-label="Something’s brewing" inert={!open || isDormant} onClick={event => { playUiSound('navigation'); onMoreSoon?.(event) }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3v4l6 10v4M15 3v4L9 17v4" /><path d="M9 7h6M9 17h6" /></svg>
+        <span>Something’s brewing</span>
+      </a>
+      </div>
     </>
   )
 }

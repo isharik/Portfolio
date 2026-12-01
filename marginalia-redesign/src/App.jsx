@@ -1,13 +1,34 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { SiteChrome } from './components/Chrome'
 import { About, Cover, Education, Experience, Facts, Footer, Projects, Skills, ThankYou } from './components/Sections'
 import Preloader from './components/Preloader'
 import CreativeWork from './components/CreativeWork'
+import './components/more-soon.css'
+
+const ScribbleStorm404 = lazy(() => import('./components/ui/scribble-storm-404.jsx'))
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('marginalia-theme') || 'light')
-  const [ready, setReady] = useState(false)
+  const [moreSoon, setMoreSoon] = useState(() => window.location.pathname.replace(/\/$/, '') === '/more-soon')
+  const [ready, setReady] = useState(() => window.location.pathname.replace(/\/$/, '') === '/more-soon')
   const finishLoading = useCallback(() => setReady(true), [])
+  const navigatePage = useCallback((event, next) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    window.history.pushState(null, '', next ? '/more-soon' : '/#home')
+    setMoreSoon(next)
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => setMoreSoon(window.location.pathname.replace(/\/$/, '') === '/more-soon')
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [moreSoon])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -50,8 +71,9 @@ export default function App() {
   if (!ready) return <Preloader onComplete={finishLoading} />
 
   return (
-    <div className="portfolio">
-      <SiteChrome theme={theme} onTheme={() => setTheme(value => value === 'light' ? 'dark' : 'light')} />
+    <>
+    <div className="portfolio" hidden={moreSoon}>
+      <SiteChrome theme={theme} onMoreSoon={event => navigatePage(event, true)} onTheme={() => setTheme(value => value === 'light' ? 'dark' : 'light')} />
       <main>
         <Cover />
         <About />
@@ -65,5 +87,11 @@ export default function App() {
       </main>
       <Footer theme={theme} />
     </div>
+    {moreSoon && <main className="more-soon-page">
+      <Suspense fallback={<div className="more-soon-loading" role="status">Opening a little detour…</div>}>
+        <ScribbleStorm404 className="more-soon-scene" homeHref="/#home" onHome={event => navigatePage(event, false)} />
+      </Suspense>
+    </main>}
+    </>
   )
 }

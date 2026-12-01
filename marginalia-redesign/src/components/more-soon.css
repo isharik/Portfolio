@@ -1,0 +1,31 @@
+.folio-nav-cluster { position:fixed; z-index:106; top:7px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:9px; width:max-content; pointer-events:none; }
+.folio-nav-cluster .folio-index { position:relative; top:auto; left:auto; right:auto; margin:0; }
+.more-soon-link { position:relative; display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--hairline); border-radius:50%; background:var(--paper); color:var(--blue); opacity:0; pointer-events:none; transition:opacity 180ms ease,transform 180ms var(--ease-out); }
+.folio-nav-cluster.is-open .more-soon-link { opacity:1; pointer-events:auto; }
+.more-soon-link > svg { width:20px; height:20px; }
+.more-soon-link > span { position:absolute; top:calc(100% + 10px); left:50%; transform:translate(-50%,-3px); white-space:nowrap; padding:7px 11px; border:1px solid var(--hairline); border-radius:8px; color:var(--ink); background:var(--paper); font:600 11px var(--sans); opacity:0; pointer-events:none; transition:opacity 140ms ease,transform 140ms var(--ease-out); }
+.more-soon-link:is(:hover,:focus-visible) > span { opacity:1; transform:translate(-50%,0); }
+.more-soon-link:hover { transform:translateY(-1px); }
+.more-soon-link:active { transform:scale(.94); }
+.more-soon-link:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.portfolio[hidden] { display:none!important; }
+.more-soon-page { width:100%; min-height:100svh; background:#f1ebdf; }
+.more-soon-loading { display:grid; place-items:center; min-height:100svh; color:#262c40; font:16px var(--sans); }
+/* The supplied TSX uses these Tailwind utilities; scope equivalents to this scene. */
+.more-soon-scene { position:relative; width:100%; overflow:hidden; user-select:none; }
+.more-soon-scene .absolute { position:absolute; }
+.more-soon-scene .relative { position:relative; }
+.more-soon-scene .left-0 { left:0; }
+.more-soon-scene .top-0 { top:0; }
+.more-soon-scene .block { display:block; }
+.more-soon-scene .m-0 { margin:0; }
+.more-soon-scene .select-none { user-select:none; }
+.more-soon-scene .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:760px) {
+ .folio-nav-cluster { top:44px; width:calc(100% - 32px); gap:6px; }
+ .folio-nav-cluster .folio-index { width:calc(100% - 38px); flex:1; min-width:0; }
+ .more-soon-link { width:32px; height:32px; flex:none; }
+}
+@media(prefers-reduced-motion:reduce) { .more-soon-link,.more-soon-link > span { transition:none; } }
+
+.more-soon-scene h1 { font-family:inherit; }
