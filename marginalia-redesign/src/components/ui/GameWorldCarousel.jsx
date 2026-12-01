@@ -4,7 +4,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { preloadGameScene } from '../../utils/gameSceneCache';
 // #region pose
-const OPEN = 5; // the centre spread's slight V at the spine, degrees
+const OPEN = 0; // Game artwork stays on a single flat surface.
 const SIDE = 80; // how far a stacked page turns towards the middle
 export function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
@@ -169,7 +169,6 @@ export default function JournalSpreadCarousel({ spreads, title = "Journal", meta
     const rootRef = React.useRef(null);
     const stageRef = React.useRef(null);
     const items = React.useRef([]);
-    const pages = React.useRef([]);
     const width = React.useRef(0); // cached on resize; the frame loop never measures
     const pos = React.useRef(start);
     const target = React.useRef(start);
@@ -203,17 +202,8 @@ export default function JournalSpreadCarousel({ spreads, title = "Journal", meta
             }
             el.style.visibility = "visible";
             el.style.opacity = String(q.opacity);
-            el.style.transform = "translate3d(" + q.x.toFixed(3) + "px,0," + q.z.toFixed(3) + "px)";
-            const l = pages.current[i * 2];
-            const r = pages.current[i * 2 + 1];
-            if (l) {
-                l.style.transform = "rotateY(" + q.left.toFixed(2) + "deg)";
-                l.style.setProperty("--jsc-s", q.shadeLeft.toFixed(3));
-            }
-            if (r) {
-                r.style.transform = "rotateY(" + q.right.toFixed(2) + "deg)";
-                r.style.setProperty("--jsc-s", q.shadeRight.toFixed(3));
-            }
+            el.style.transform = "translate3d(" + q.x.toFixed(3) + "px,0," + q.z.toFixed(3) + "px) rotateY(" + q.left.toFixed(3) + "deg)";
+            el.style.setProperty("--jsc-s", q.shadeLeft.toFixed(3));
         }
     }, []);
     const frame = React.useCallback((t) => {
@@ -390,7 +380,5 @@ export default function JournalSpreadCarousel({ spreads, title = "Journal", meta
     const pagesLabel = meta ?? n * 2 + " Pages";
     return (_jsxs("div", { ref: rootRef, className: "jsc-root" + (className ? " " + className : ""), style: { height }, tabIndex: 0, role: "region", "aria-roledescription": "carousel", "aria-label": title, onKeyDown: onKeyDown, children: [_jsx("style", { children: CSS }), _jsxs("div", { className: "jsc-top", children: [_jsxs("div", { className: "jsc-group", children: [_jsx("button", { type: "button", className: "jsc-chip", "aria-pressed": "true", "aria-label": "Spread view", children: _jsx(Icon, { name: "book" }) }), _jsx("button", { type: "button", className: "jsc-chip", "aria-pressed": "false", "aria-label": "Grid view", children: _jsx(Icon, { name: "grid" }) })] }), _jsxs("div", { className: "jsc-head", children: [_jsx("h2", { className: "jsc-title", children: title }), _jsxs("div", { className: "jsc-meta", children: [_jsx(Icon, { name: "lock" }), pagesLabel] })] }), _jsxs("div", { className: "jsc-group", children: [_jsx("button", { type: "button", className: "jsc-chip", "aria-label": "Search", children: _jsx(Icon, { name: "search" }) }), _jsx("button", { type: "button", className: "jsc-chip", "aria-label": "Menu", children: _jsx(Icon, { name: "menu" }) })] })] }), _jsxs("div", { ref: stageRef, className: "jsc-stage", "data-drag": dragging ? "" : undefined, onPointerDown: onPointerDown, onPointerMove: onPointerMove, onPointerUp: onPointerUp, onPointerCancel: onPointerUp, children: [_jsx("div", { className: "jsc-floor", "aria-hidden": "true" }), _jsx("div", { className: "jsc-view", children: _jsx("div", { className: "jsc-scene", children: spreads.map((s, i) => (_jsxs("div", { ref: (el) => {
                                     items.current[i] = el;
-                                }, className: "jsc-item", "data-i": i, role: "group", "aria-roledescription": "spread", "aria-label": (s.label ?? "Spread " + (i + 1)) + ", " + (i + 1) + " of " + n, "aria-hidden": i !== index, children: [s.alt ? _jsx("span", { className: "jsc-sr", children: s.alt }) : null, ["l", "r"].map((side, k) => (_jsxs("div", { ref: (el) => {
-                                            pages.current[i * 2 + k] = el;
-                                        }, className: "jsc-page", "data-side": side, children: [_jsx(Sheet, { spread: s }), _jsx("div", { className: "jsc-gutter" }), _jsx("div", { className: "jsc-shade" })] }, side)))] }, s.id ?? i))) }) })] }), _jsx("div", { className: "jsc-bar", children: ACTIONS.map((a) => (_jsx("button", { type: "button", className: "jsc-btn", "aria-label": a.label, onClick: () => onAction?.(a.id, index), children: _jsx(Icon, { name: a.id }) }, a.id))) }), _jsx("p", { className: "jsc-sr", "aria-live": "polite", children: current ? (current.label ?? "Spread " + (index + 1)) + ", " + (index + 1) + " of " + n : "" })] }));
+                                }, className: "jsc-item", "data-i": i, role: "group", "aria-roledescription": "spread", "aria-label": (s.label ?? "Spread " + (i + 1)) + ", " + (i + 1) + " of " + n, "aria-hidden": i !== index, children: [s.alt ? _jsx("span", { className: "jsc-sr", children: s.alt }) : null, _jsxs("div", { className: "jsc-page jsc-card-surface", children: [_jsx(Sheet, { spread: s }), _jsx("div", { className: "jsc-shade" })] })] }, s.id ?? i))) }) })] }), _jsx("div", { className: "jsc-bar", children: ACTIONS.map((a) => (_jsx("button", { type: "button", className: "jsc-btn", "aria-label": a.label, onClick: () => onAction?.(a.id, index), children: _jsx(Icon, { name: a.id }) }, a.id))) }), _jsx("p", { className: "jsc-sr", "aria-live": "polite", children: current ? (current.label ?? "Spread " + (index + 1)) + ", " + (index + 1) + " of " + n : "" })] }));
 }
