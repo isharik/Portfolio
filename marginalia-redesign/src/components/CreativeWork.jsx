@@ -9,6 +9,7 @@ const clips = [
   { title: 'Human', file: 'human', duration: '0:47' },
   { title: 'The New Ledger', file: 'pharos-cinematic', duration: '0:25' },
   { title: 'Value, Unframed', file: 'pharos-value-unframed', duration: '0:22' },
+  { title: 'Keep Building', file: 'keep-building', duration: '0:54' },
 ]
 const editingTools = [
   { name: 'Plotr', icon: 'plotr.jpg' },

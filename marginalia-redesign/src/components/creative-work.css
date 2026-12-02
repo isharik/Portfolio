@@ -37,7 +37,7 @@
 .creative-track {
   display: flex;
   width: max-content;
-  animation: creative-drift 52s linear infinite paused;
+  animation: creative-drift 61s linear infinite paused;
 }
 .creative-loop.is-in-view .creative-track { animation-play-state: running; }
 .creative-loop:is(:hover, :focus-within) .creative-track,
