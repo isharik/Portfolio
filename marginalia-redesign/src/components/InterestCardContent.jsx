@@ -1,3 +1,5 @@
+import { SpotifyMark } from './ui/FactsMediaPreview'
+
 const rooms = [
   { label:'After hours / Echoplex', heading:'Where I reset.', note:'Some nights, precision. Others, a world worth getting lost in.', description:'Step into the worlds I return to, the games that reward curiosity, and the moments I keep from a good round.', tags:['Game worlds','Clips & profiles'] },
   { label:'Web3 / Field notes', heading:'Making the complex worth reading.', note:'Ideas, products, and people behind the ecosystem.', description:'Notes from the chains I explore, the products I build, and the people making them matter. The story behind the technology.', tags:['On-chain ideas','Builder stories'] },
@@ -21,9 +23,11 @@ export default function InterestCardContent({ index, title, active, onExplore })
   const room = rooms[index]
   return <div className="facts-accordion-content facts-card-editorial" aria-hidden={!active}>
     <div className="facts-card-top" aria-hidden="true"><span className="facts-card-mark"><RoomMark index={index}/></span><span className="facts-card-kicker">{room.label}</span><span className="facts-accordion-index">{String(index+1).padStart(2,'0')}</span></div>
+    {index===3&&<div className="facts-music-composition" aria-hidden="true"><span className="facts-music-brand"><SpotifyMark size={24}/><b>Spotify</b></span><span className="facts-music-bars">{[9,17,24,13,20,10,16].map((height,i)=><i key={i} style={{height}}/>)}</span><span className="facts-music-caption">On repeat</span></div>}
     <div className="facts-card-panel">
-      <div className="facts-card-story"><strong>{room.heading}</strong><span>{room.note}</span></div>
-      <div className="facts-accordion-details"><span className="facts-accordion-description">{room.description}</span><span className="facts-accordion-tags">{room.tags.map(tag=><span key={tag}>{tag}</span>)}</span></div>
+      <span className="facts-card-accessible">{room.heading} {room.description}</span>
+      <div className="facts-card-story" aria-hidden="true"><strong>{room.heading}</strong><span>{room.note}</span></div>
+      <div className="facts-accordion-details" aria-hidden="true"><span className="facts-accordion-description">{room.description}</span><span className="facts-accordion-tags">{room.tags.map(tag=><span key={tag}>{tag}</span>)}</span></div>
       <div className="facts-accordion-meta"><span className="facts-accordion-title">{title}</span><button type="button" className="facts-accordion-cta" tabIndex={active?0:-1} aria-label={`Explore ${title}`} aria-haspopup="dialog" onClick={onExplore}><span>Explore</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m7 17 10-10M7 7h10v10"/></svg></i></button></div>
     </div>
   </div>

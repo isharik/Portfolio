@@ -18,6 +18,7 @@ import InterestCardContent from './InterestCardContent'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
+import githubContributions from '../githubContributions.json'
 import { credentials, experiences, profile, projects, skillGroups } from '../data'
 import { playUiSound } from '../utils/uiSound'
 
@@ -591,34 +592,13 @@ export function Projects() {
 }
 
 function ContributionGrid() {
-  const series = useMemo(() => {
-    // Intentional uneven months: the twelve monthly totals add to exactly 626.
-    const monthlyTotals = [12, 20, 36, 48, 74, 83, 63, 42, 77, 60, 68, 43]
-    const densities = [.32, .42, .54, .62, .75, .79, .69, .54, .76, .67, .71, .58]
-    const scatter = (month, cell) => {
-      const value = Math.sin((cell + 1) * 12.9898 + month * 78.233) * 43758.5453
-      return value - Math.floor(value)
-    }
-    const monthPattern = monthlyTotals.map((total, month) => {
-      const weeks = Array.from({ length: 52 }, (_, week) => week).filter(week => Math.floor(week * 12 / 52) === month)
-      const count = weeks.length * 7
-      const active = Array.from({ length: count }, (_, cell) => cell).filter(cell => scatter(month, cell) < densities[month])
-      const base = Math.floor(total / active.length)
-      const extra = total % active.length
-      const values = Array(count).fill(0)
-      active.forEach((cell, rank) => { values[cell] = base + (rank < extra ? 1 : 0) })
-      return { startWeek: weeks[0], values }
-    })
-    const days = Array.from({ length: 52 * 7 }, (_, index) => {
-      const week = Math.floor(index / 7)
-      const day = index % 7
-      const month = Math.min(11, Math.floor((week * 12) / 52))
-      const pattern = monthPattern[month]
-      return pattern.values[(week - pattern.startWeek) * 7 + day]
-    })
-    return [...Array(16).fill(0), ...days]
-  }, [])
-  return <Reveal className="contribution-trace"><ContributionSkyline title="Contributions" data={series} endDate={new Date()} profileUrl={profile.socials.github} volume={0.35} /></Reveal>
+  const series = useMemo(()=>githubContributions.days.map(day=>day.count),[])
+  // Anchor the snapshot to its actual final date so daily tooltips never drift.
+  const endDate = useMemo(()=>{
+    const [year,month,day]=githubContributions.to.split('-').map(Number)
+    return new Date(year,month-1,day)
+  },[])
+  return <Reveal className="contribution-trace"><ContributionSkyline title="Contributions" data={series} endDate={endDate} profileUrl={profile.socials.github} volume={0.35} /></Reveal>
 }
 
 function ScrambleProjectLabel({ active, title }) {
