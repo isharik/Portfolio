@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Loader from './ui/Loader'
+import LoaderGlitchText from './ui/loader-glitch-text'
 import './archive-entrance.css'
 
 export const ARCHIVE_ENTRANCE_DURATION = 2600
@@ -70,6 +70,6 @@ export default function ArchiveEntrance({ children, sectionRef, activeIndex = 0 
 
   return <div className="archive-scene" data-archive-state={settled?'ready':revealed?'revealing':started?'loading':'waiting'}>
     <div className="archive-content" data-visible={revealed} inert={!revealed} aria-hidden={!revealed} aria-busy={!revealed}>{children}<ArchiveDetails activeIndex={activeIndex}/></div>
-    {started&&!settled&&<div className="archive-loader-layer" data-leaving={revealed}><Loader register="playful" label="Loading your archive" className="archive-loader"/></div>}
+    {started&&!settled&&<div className="archive-loader-layer" data-leaving={revealed}><LoaderGlitchText text="Loading your archive" intensity="medium" active={!revealed}/></div>}
   </div>
 }
