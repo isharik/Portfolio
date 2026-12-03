@@ -14,6 +14,7 @@ import GamingRoom from './GamingRoom'
 import EditorialRoom from './EditorialRoom'
 import MovieRoom from './MovieRoom'
 import ArchiveEntrance from './ArchiveEntrance'
+import InterestCardContent from './InterestCardContent'
 import musicRotation from '../musicRotation.json'
 import screenShelf from '../screenShelf.json'
 import gameShelf from '../gameShelf.json'
@@ -23,6 +24,7 @@ import { playUiSound } from '../utils/uiSound'
 import './field-guide.css'
 import './education-signal.css'
 import './interest-room-entrance.css'
+import './interest-cards.css'
 
 const gameShelfOrder = [
   'Valorant', 'Far Cry 3', 'Ghost of Tsushima', 'Watch Dogs 2', 'Outer Wilds', 'Counter-Strike 2',
@@ -954,6 +956,7 @@ export function Facts() {
   const fieldGuide = fieldGuides[kind]
   useEffect(() => warmImagesNear(factsRef.current, personalFacts.map(fact => fact.background)), [])
   useEffect(() => warmImagesNear(factsRef.current, [
+    ...web3Articles.map(article=>article.image),
     '/images/web3-feature-beyond-hype.webp', '/images/web3-feature-apt.webp', '/images/web3-feature-pulse-os.webp',
     ...personalFacts.filter(fact => fact.brand === 'instagram').flatMap(fact => fact.samples.flatMap(sample => sample.photos || [sample.image])),
   ]), [personalFacts])
@@ -994,13 +997,8 @@ export function Facts() {
             }
           }} aria-label={`Open ${fact.title} details`} aria-expanded={activeIndex === index} aria-haspopup="dialog" />
           <span className="facts-accordion-image" aria-hidden="true" />
-          {index === 3 && <span className="facts-accordion-equalizer" aria-hidden="true">{[12, 25, 18, 34, 21, 29, 15, 23, 11].map((height, bar) => <i key={bar} style={{ height }} />)}</span>}
           <span className="facts-accordion-vertical" aria-hidden="true">{accordionLabels[index]}</span>
-          <span className="facts-accordion-content">
-            <span className="facts-accordion-index">{String(index + 1).padStart(2, '0')} / {String(personalFacts.length).padStart(2, '0')}</span>
-            <span className="facts-accordion-details">{index === 3 && <span className="facts-accordion-handle"><SpotifyMark size={19} /> Spotify</span>}<span className="facts-accordion-description">{fact.text}</span><span className="facts-accordion-tags">{fact.highlights.map(item => <span key={item}>{item}</span>)}</span></span>
-            <span className="facts-accordion-meta"><span className="facts-accordion-title">{fact.title}</span><button type="button" className="facts-accordion-cta" tabIndex={activeIndex === index ? 0 : -1} aria-label={`Explore ${fact.title}`} aria-haspopup="dialog" onClick={() => { setActiveIndex(index); setExploring(true) }}>{index === 1 ? '@isharik99' : 'Explore'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5" /><path d="m9 15 6-6" /></svg></button></span>
-          </span>
+          <InterestCardContent index={index} title={accordionLabels[index]} active={activeIndex===index} onExplore={()=>{setActiveIndex(index);setExploring(true)}}/>
         </div>)}
       </div>
       </ArchiveEntrance>
