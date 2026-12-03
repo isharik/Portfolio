@@ -22,6 +22,7 @@ import { playUiSound } from '../utils/uiSound'
 
 import './field-guide.css'
 import './education-signal.css'
+import './interest-room-entrance.css'
 
 const gameShelfOrder = [
   'Valorant', 'Far Cry 3', 'Ghost of Tsushima', 'Watch Dogs 2', 'Outer Wilds', 'Counter-Strike 2',
@@ -1005,7 +1006,7 @@ export function Facts() {
       </ArchiveEntrance>
       {exploring && createPortal(
         <div className="facts-modal" role="dialog" aria-modal="true" aria-label={`${activeFact.title} highlights`} onClick={event => { if (event.target === event.currentTarget) setExploring(false) }}>
-          <section className={`facts-modal-card is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${['x','instagram'].includes(kind) ? ' editorial-room-dialog' : ''}${kind === 'movies' ? ' movie-room-dialog' : ''}${fieldGuide && !['youtube','x','instagram','movies'].includes(kind) ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
+          <section className={`facts-modal-card interest-room-entrance is-${kind}${kind === 'youtube' ? ' gaming-room-dialog' : ''}${['x','instagram'].includes(kind) ? ' editorial-room-dialog' : ''}${kind === 'movies' ? ' movie-room-dialog' : ''}${fieldGuide && !['youtube','x','instagram','movies'].includes(kind) ? ' field-guide-dialog' : ''}`} onClick={event => event.stopPropagation()}>
             <button type="button" className="facts-modal-close" onClick={() => setExploring(false)} aria-label="Close highlights">×</button>
             {kind === 'spotify' ? <header className="music-room-header"><div className="music-room-topline"><span>Beyond the CV <i aria-hidden="true">/</i> Listening room</span><a href={activeFact.href} target="_blank" rel="noreferrer" aria-label="Open SPOTSICK playlist on Spotify"><SpotifyMark size={18}/><span>SPOTSICK</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 17 10-10M7 7h10v10"/></svg></a></div><h3>Music, on repeat.</h3><p>A few favourites. A few finds. All worth a listen.</p></header> : <header><span className="facts-modal-index">{activeFact.eyebrow} / Beyond the CV</span><Scribble>{activeFact.handle}</Scribble><h3>{activeFact.title}</h3><p>{activeFact.text}</p>{activeFact.href && kind !== 'youtube' && <a className="facts-modal-brand" href={activeFact.href} target="_blank" rel="noreferrer" aria-label={activeFact.action}>
               {activeFact.brand === 'spotify' ? <SpotifyMark size={21} /> : activeFact.brand === 'x' ? <XMark /> : activeFact.brand === 'instagram' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> : <span className="facts-modal-brand-icon is-video" aria-hidden="true">▶</span>}

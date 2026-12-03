@@ -1,0 +1,76 @@
+/* One shared entrance for every archive room. Animate stable containers so
+   changing a song, story, film, or game never restarts the opening sequence. */
+:root[data-theme] .facts-modal section.facts-modal-card.interest-room-entrance {
+  --room-enter-ease:cubic-bezier(.22,1,.36,1);
+  animation:interest-room-open 550ms var(--room-enter-ease) both;
+}
+.interest-room-entrance :is(
+  .er-topline,.er-heading,.er-index h4,.er-index-list > button,
+  .er-feature-stage,.er-dispatch-summary,.er-index-foot,.er-footer,
+  .gr-topline,.gr-eyebrow,.gr-introduction h3,.gr-offclock,.gr-story,
+  .gr-profiles > a,.gr-gallery,.gr-gallery-caption,.gr-films h4,
+  .gr-film-layout,.gr-room-mark,.gr-focus,
+  .mr-topline,.mr-heading,.mr-phone-shelves,.mr-pane-heading,
+  .mr-feature,.mr-grid,.mr-shelf-navigation,.mr-footer,
+  .music-room-topline,.music-room-header h3,.music-room-header p,
+  .music-artwork-stage,.music-library-heading,.music-player,
+  .music-collection-heading,.music-stream
+) {
+  animation:interest-room-element-enter var(--room-enter-duration,750ms)
+    var(--room-enter-ease) var(--room-enter-delay,0ms) backwards;
+}
+.interest-room-entrance :is(.er-topline,.gr-topline,.mr-topline,.music-room-topline) { --room-enter-delay:40ms; --room-enter-duration:650ms; }
+.interest-room-entrance :is(.er-heading,.gr-introduction h3,.mr-heading,.music-room-header h3) { --room-enter-delay:100ms; }
+.interest-room-entrance :is(.er-index h4,.gr-offclock,.music-room-header p,.mr-phone-shelves) { --room-enter-delay:160ms; }
+.interest-room-entrance .er-index-list > button { --room-enter-delay:calc(200ms + var(--dispatch-index,0) * 75ms); --room-enter-duration:700ms; }
+.interest-room-entrance :is(.er-feature-stage,.gr-gallery,.music-artwork-stage) { --room-enter-delay:240ms; --room-enter-duration:850ms; animation-name:interest-room-art-enter; }
+.interest-room-entrance :is(.er-dispatch-summary,.gr-gallery-caption,.music-player) { --room-enter-delay:350ms; }
+.interest-room-entrance :is(.er-index-foot,.er-footer,.gr-room-mark,.gr-focus,.mr-footer) { --room-enter-delay:440ms; --room-enter-duration:700ms; }
+
+/* Gaming: introduction, profiles, worlds, then the clips. */
+.interest-room-entrance .gr-eyebrow { --room-enter-delay:80ms; }
+.interest-room-entrance .gr-offclock { animation-name:interest-room-hand-enter; }
+.interest-room-entrance .gr-story { --room-enter-delay:220ms; }
+.interest-room-entrance .gr-profiles > a { --room-enter-delay:280ms; --room-enter-duration:700ms; }
+.interest-room-entrance .gr-profiles > a:nth-child(2) { --room-enter-delay:355ms; }
+.interest-room-entrance .gr-profiles > a:nth-child(3) { --room-enter-delay:430ms; }
+.interest-room-entrance .gr-films h4 { --room-enter-delay:390ms; }
+.interest-room-entrance .gr-film-layout { --room-enter-delay:460ms; --room-enter-duration:800ms; }
+
+/* Movies: reveal whole shelves, not individual posters which change pages. */
+.interest-room-entrance .mr-pane { --shelf-enter-offset:0ms; }
+.interest-room-entrance .mr-pane + .mr-pane { --shelf-enter-offset:80ms; }
+.interest-room-entrance .mr-pane-heading { --room-enter-delay:calc(180ms + var(--shelf-enter-offset)); }
+.interest-room-entrance .mr-feature { --room-enter-delay:calc(240ms + var(--shelf-enter-offset)); --room-enter-duration:850ms; }
+.interest-room-entrance .mr-grid { --room-enter-delay:calc(360ms + var(--shelf-enter-offset)); --room-enter-duration:800ms; }
+.interest-room-entrance .mr-shelf-navigation { --room-enter-delay:calc(440ms + var(--shelf-enter-offset)); }
+
+/* Music: leave the moving track and live playback controls independent. */
+.interest-room-entrance .music-library-heading { --room-enter-delay:290ms; }
+.interest-room-entrance .music-collection-heading { --room-enter-delay:440ms; }
+.interest-room-entrance .music-stream { --room-enter-delay:500ms; --room-enter-duration:800ms; }
+
+@keyframes interest-room-open {
+  from { opacity:0; transform:translateY(8px) scale(.99); }
+  to { opacity:1; transform:none; }
+}
+@keyframes interest-room-element-enter {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:none; }
+}
+@keyframes interest-room-art-enter {
+  from { opacity:0; transform:translateY(10px) scale(.985); }
+  to { opacity:1; transform:none; }
+}
+@keyframes interest-room-hand-enter {
+  from { opacity:0; transform:translateY(9px) rotate(-4deg); }
+  to { opacity:1; transform:rotate(-4deg); }
+}
+@media(max-width:650px) {
+  .interest-room-entrance .mr-pane :is(.mr-pane-heading,.mr-feature,.mr-grid,.mr-shelf-navigation) { animation:none; }
+  .interest-room-entrance .mr-layout { animation:interest-room-element-enter 850ms var(--room-enter-ease) 240ms backwards; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-theme] .facts-modal section.facts-modal-card.interest-room-entrance,
+  .interest-room-entrance * { animation:none!important; }
+}

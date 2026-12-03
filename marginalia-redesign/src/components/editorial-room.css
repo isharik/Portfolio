@@ -118,18 +118,4 @@
 .er-story-action svg { width:17px; height:17px; color:var(--er-accent); }.editorial-room .er-story-action:hover { border-color:var(--er-accent); background:var(--er-wash); transform:translateY(-2px); }.editorial-room .er-story-action:active { transform:translateY(0) scale(.98); }
 @media(max-width:650px) { .er-topline > .er-web-signature { margin-top:14px; }.er-web-signature > span { font-size:10px; }.er-dispatch-summary { flex-wrap:wrap; gap:16px; }.er-dispatch-summary > div { flex-basis:100%; }.er-dispatch-summary h4 { font-size:23px; }.er-dispatch-summary p { font-size:12px; } }
 
-/* A gentle, one-time entrance on each Web3 opening; story browsing stays responsive. */
-.facts-modal section.facts-modal-card.editorial-room-dialog:has(.er-web3) { animation-duration:550ms; }
-.er-web3 .er-topline { animation:er-dispatch-enter 650ms cubic-bezier(.22,1,.36,1) 40ms both; }
-.er-web3 .er-heading { animation:er-dispatch-enter 750ms cubic-bezier(.22,1,.36,1) 100ms both; }
-.er-web3 .er-index h4 { animation:er-dispatch-enter 650ms cubic-bezier(.22,1,.36,1) 160ms both; }
-.er-web3 .er-index-list > button { animation:er-dispatch-enter 700ms cubic-bezier(.22,1,.36,1) both; animation-delay:calc(200ms + var(--dispatch-index,0) * 75ms); }
-.er-web3 .er-feature-stage { animation:er-dispatch-art-enter 850ms cubic-bezier(.22,1,.36,1) 240ms both; }
-.er-web3 .er-dispatch-summary { animation:er-dispatch-enter 750ms cubic-bezier(.22,1,.36,1) 350ms both; }
-.er-web3 .er-index-foot,.er-web3 .er-footer { animation:er-dispatch-enter 700ms cubic-bezier(.22,1,.36,1) 440ms both; }
-@keyframes er-dispatch-enter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
-@keyframes er-dispatch-art-enter { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media(max-width:650px) { .er-web3 .er-index-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(prefers-reduced-motion:reduce) {
- .facts-modal section.facts-modal-card.editorial-room-dialog:has(.er-web3),.er-web3 * { animation:none!important; }
-}
