@@ -1,56 +1,45 @@
-// Playful: a bambaram, the wooden spinning top, turning on its nail. Its
-// lacquer bands slide under the outline to show the spin, and it leans in a
-// slow circle about its tip. With motion off it stands upright and still.
-
+// Custom black-metal top with moving reflections and subtle tip-centered precession.
 const NS = 'http://www.w3.org/2000/svg';
-
-/** Pure: the top's outline in a 60 x 60 box, and the colours of its lacquer bands. */
-export const BODY = 'M9 25C9 11 51 11 51 25C51 34 39 41 30 47C21 41 9 34 9 25Z';
-export const BANDS = ['var(--sg-top-pearl)', 'var(--sg-top-mist)', 'var(--sg-top-indigo)', 'var(--sg-top-mist)'];
-
+export const BODY = 'M45 12C45 8 51 8 51 12L53 51C54 64 61 68 82 72C91 74 91 78 82 81C68 84 59 91 51 103Q48 108 45 103C37 91 28 84 14 81C5 78 5 74 14 72C35 68 42 64 43 51Z';
 const el = (tag, attrs, parent) => {
-  const n = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  parent?.append(n);
-  return n;
+ const node=document.createElementNS(NS,tag);
+ for(const [key,value]of Object.entries(attrs))node.setAttribute(key,value);
+ parent?.append(node);return node;
 };
-
-export function mount(host, ctx) {
-  const id = Math.random().toString(36).slice(2, 8);
-  const svg = el('svg', { class: 'sg-loader__art', viewBox: '0 0 60 60', 'aria-hidden': 'true', focusable: 'false' });
-  const defs = el('defs', {}, svg);
-  el('path', { d: BODY }, el('clipPath', { id: `sg-top-${id}` }, defs));
-  const aura = el('linearGradient', { id: `sg-aura-${id}`, x1: '15%', y1: '5%', x2: '85%', y2: '100%' }, defs);
-  [['0%', 'var(--sg-top-pearl)'], ['45%', 'var(--sg-top-mist)'], ['100%', 'var(--sg-top-indigo)']].forEach(([offset, color]) => el('stop', { offset, 'stop-color': color }, aura));
-  const shadow = el('ellipse', { cx: 30, cy: 56, rx: 10, ry: 2.2, fill: 'var(--sg-ink, CanvasText)', opacity: '0.16' }, svg);
-  const top = el('g', {}, svg);
-  top.style.transformOrigin = '30px 55px';
-  top.style.transformBox = 'view-box';
-
-  // the lacquer: vertical bands twice as wide as the body, sliding sideways to read as spin
-  const lacquer = el('g', {}, el('g', { 'clip-path': `url(#sg-top-${id})` }, top));
-  el('rect', { x: -32, y: 8, width: 124, height: 40, fill: `url(#sg-aura-${id})` }, lacquer);
-  for (let i = 0; i < 12; i++) el('rect', { x: -48 + i * 8, y: 8, width: 4, height: 40, fill: BANDS[i % BANDS.length], opacity: '.2' }, lacquer);
-  // the string groove and a highlight, which do not turn
-  const ink = { fill: 'none', stroke: 'var(--sg-ink, CanvasText)', 'stroke-linecap': 'round' };
-  el('path', { d: 'M11 29Q30 36 49 29', ...ink, 'stroke-width': '1.1', 'stroke-opacity': '0.55' }, top);
-  el('path', { d: 'M15 18Q22 14 30 14', stroke: 'var(--sg-top-pearl)', 'stroke-opacity': '0.8', 'stroke-width': '2', fill: 'none', 'stroke-linecap': 'round' }, top);
-  el('path', { d: BODY, ...ink, 'stroke-width': '1.8', 'stroke-linejoin': 'round' }, top);
-  el('rect', { x: 26.5, y: 7, width: 7, height: 6, rx: 1.5, fill: 'var(--sg-top-mist)', ...ink, 'stroke-width': '1.4' }, top);
-  el('path', { d: 'M30 47L30 55', stroke: 'var(--sg-ink-soft, GrayText)', 'stroke-width': '2', 'stroke-linecap': 'round' }, top);
-  host.prepend(svg);
-
-  let anims = [];
-  function start() {
-    if (anims.length || ctx.motion === 'still') return;
-    anims = [
-      lacquer.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(32px)' }], { duration: 420, iterations: Infinity }),
-      top.animate([{ transform: 'rotate(-6deg)' }, { transform: 'rotate(6deg)' }], { duration: 1100, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }),
-      shadow.animate([{ transform: 'translateX(-1.5px)' }, { transform: 'translateX(1.5px)' }], { duration: 1100, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }),
-    ];
-  }
-  return {
-    update() { start(); anims.forEach(a => (ctx.visible ? a.play() : a.pause())); },
-    destroy() { anims.forEach(a => a.cancel()); svg.remove(); },
-  };
+export function mount(host,ctx) {
+ const id=`metal-${Math.random().toString(36).slice(2,10)}`;
+ const svg=el('svg',{class:'sg-loader__art',viewBox:'0 0 96 112','aria-hidden':'true',focusable:'false'},host);
+ const defs=el('defs',{},svg);
+ const gradient=(name,attrs,stops)=>{
+  const paint=el('linearGradient',{id:`${id}-${name}`,...attrs},defs);
+  for(const [offset,tone,opacity=1]of stops)el('stop',{offset,'stop-color':`var(--sg-metal-${tone})`,'stop-opacity':opacity},paint);
+  return `url(#${id}-${name})`;
+ };
+ const bodyPaint=gradient('body',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','black'],['20%','mid'],['41%','black'],['48%','reflection'],['51%','deep'],['67%','black'],['84%','mid'],['100%','black']]);
+ const conePaint=gradient('cone',{x1:'12%',y1:'0%',x2:'87%',y2:'80%'},[['0%','mid'],['34%','deep'],['62%','black'],['100%','mid']]);
+ const rimPaint=gradient('rim',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','mid'],['22%','reflection'],['46%','black'],['68%','glint'],['100%','mid']]);
+ const shinePaint=gradient('shine',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','glint',0],['44%','glint',0],['50%','glint',.65],['56%','glint',0],['100%','glint',0]]);
+ el('path',{d:BODY},el('clipPath',{id:`${id}-clip`},defs));
+ const shadow=el('ellipse',{cx:48,cy:107,rx:19,ry:2.5,fill:'var(--sg-metal-shadow)',opacity:'.19'},svg);
+ const top=el('g',{},svg);top.style.transformOrigin='48px 105px';top.style.transformBox='view-box';
+ el('path',{d:BODY,fill:bodyPaint,stroke:'var(--sg-metal-edge)','stroke-width':'.65','stroke-linejoin':'round'},top);
+ el('path',{d:'M10 77Q48 87 86 77C68 85 59 92 51 103Q48 108 45 103C37 92 28 85 10 77Z',fill:conePaint},top);
+ const sheen=el('g',{'clip-path':`url(#${id}-clip)`},top);
+ const reflection=el('rect',{x:15,y:7,width:66,height:99,fill:shinePaint,opacity:'.55'},sheen);
+ el('path',{d:'M8 75C14 83 82 83 88 75',fill:'none',stroke:rimPaint,'stroke-width':'1.2','stroke-linecap':'round'},top);
+ el('path',{d:'M48 12C48 33 48 53 43 64',fill:'none',stroke:'var(--sg-metal-glint)','stroke-opacity':'.85','stroke-width':'1.35','stroke-linecap':'round'},top);
+ el('path',{d:'M45.5 15C46 36 44 56 39 64M16 73C27 73 35 69 39 65',fill:'none',stroke:'var(--sg-metal-reflection)','stroke-opacity':'.48','stroke-width':'.9','stroke-linecap':'round'},top);
+ el('ellipse',{cx:48,cy:10.8,rx:2.3,ry:1,fill:'var(--sg-metal-reflection)',opacity:'.8'},top);
+ let animations=[];
+ return {
+  update(){
+   if(!animations.length&&ctx.motion!=='still')animations=[
+    top.animate([{transform:'rotate(-3deg) scaleX(.985)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(3deg) scaleX(.985)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(-3deg) scaleX(.985)'}],{duration:1600,iterations:Infinity,easing:'linear'}),
+    reflection.animate([{transform:'translateX(-14px)',opacity:.25},{transform:'translateX(14px)',opacity:.7}],{duration:760,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
+    shadow.animate([{transform:'translateX(-1px) scaleX(.96)'},{transform:'translateX(1px) scaleX(1.04)'}],{duration:800,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
+   ];
+   animations.forEach(animation=>ctx.visible?animation.play():animation.pause());
+  },
+  destroy(){animations.forEach(animation=>animation.cancel());svg.remove();},
+ };
 }

@@ -21,7 +21,6 @@ export default function InterestCardContent({ index, title, active, onExplore })
   const room = rooms[index]
   return <div className="facts-accordion-content facts-card-editorial" aria-hidden={!active}>
     <div className="facts-card-top" aria-hidden="true"><span className="facts-card-mark"><RoomMark index={index}/></span><span className="facts-card-kicker">{room.label}</span><span className="facts-accordion-index">{String(index+1).padStart(2,'0')}</span></div>
-    <span className="facts-card-frame" aria-hidden="true"><i/><i/><i/><i/></span>
     <div className="facts-card-panel">
       <div className="facts-card-story"><strong>{room.heading}</strong><span>{room.note}</span></div>
       <div className="facts-accordion-details"><span className="facts-accordion-description">{room.description}</span><span className="facts-accordion-tags">{room.tags.map(tag=><span key={tag}>{tag}</span>)}</span></div>

@@ -966,7 +966,8 @@ export function Facts() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [exploring, previewSample])
-  const accordionImages = ['/images/gaming-wallpaper.jpg', '/images/web3-wallpaper.png', '/movies-collage.png', '/images/spotify-album-the-beatles.webp', '/images/photography-architecture.jpg']
+  const accordionImages = ['/images/gaming-editorial-cover.webp', '/images/web3-editorial-cover.webp', '/movies-collage.png', '/images/spotify-album-the-beatles.webp', '/images/photography-architecture.jpg']
+  useEffect(()=>warmImagesNear(factsRef.current,accordionImages),[])
   const accordionLabels = ['Gaming', 'Web3', 'Movies', 'Music', 'Photography']
   return (
     <section ref={factsRef} id="beyond-cv" data-label="Beyond the CV" className="sheet paper-sheet facts-sheet">

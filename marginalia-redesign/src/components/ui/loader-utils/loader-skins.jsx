@@ -5,7 +5,8 @@ import { mount as mountWarm } from './warm'
 
 // React adapters for the MIT-licensed Susegad UI loader drawings.
 // Source: https://github.com/sarat-asymmetrica/susegad-ui/tree/main/packages/components/loader
-// Original animation values are preserved. See the adjacent LICENSE.
+// The playful drawing is a custom metal top; quiet/warm retain the reference.
+// See the adjacent LICENSE for the original loader implementation.
 function createSkin(mount) {
   return function Skin({ motion, visible }) {
     const host = useRef(null)

@@ -8,8 +8,11 @@
 .sg-loader[data-skin='playful'] .sg-loader__art { inline-size:2.5em; block-size:2.5em; }
 .sg-loader[data-skin='playful'] .sg-loader__text { font-family:var(--hand); }
 .sg-loader[data-skin='playful'] {
-  --sg-top-pearl:var(--archive-aura-pearl);
-  --sg-top-mist:var(--archive-aura-sea);
-  --sg-top-indigo:var(--archive-aura-depth);
-  --sg-ink:color-mix(in srgb,var(--archive-aura-depth) 65%,var(--soft-ink));
+  --sg-metal-black:#050607;
+  --sg-metal-deep:#171c20;
+  --sg-metal-mid:#49535c;
+  --sg-metal-reflection:#cbd5dc;
+  --sg-metal-glint:#f4f7f9;
+  --sg-metal-edge:#69757e;
+  --sg-metal-shadow:#050607;
 }
