@@ -10,9 +10,9 @@
 .sg-loader[data-skin='playful'] {
   --sg-metal-black:#050505;
   --sg-metal-deep:#191919;
-  --sg-metal-mid:#737373;
-  --sg-metal-reflection:#e0e0e0;
+  --sg-metal-mid:#a6a6a6;
+  --sg-metal-reflection:#ebebeb;
   --sg-metal-glint:#ffffff;
-  --sg-metal-edge:#929292;
+  --sg-metal-edge:#707070;
   --sg-metal-shadow:#050505;
 }

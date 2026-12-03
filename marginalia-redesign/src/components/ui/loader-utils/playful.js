@@ -15,8 +15,8 @@ export function mount(host,ctx) {
   for(const [offset,tone,opacity=1]of stops)el('stop',{offset,'stop-color':`var(--sg-metal-${tone})`,'stop-opacity':opacity},paint);
   return `url(#${id}-${name})`;
  };
- const bodyPaint=gradient('body',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','black'],['20%','mid'],['41%','black'],['48%','reflection'],['51%','deep'],['67%','black'],['84%','mid'],['100%','black']]);
- const conePaint=gradient('cone',{x1:'12%',y1:'0%',x2:'87%',y2:'80%'},[['0%','mid'],['34%','deep'],['62%','black'],['100%','mid']]);
+ const bodyPaint=gradient('body',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','deep'],['12%','mid'],['24%','reflection'],['38%','mid'],['46%','black'],['49%','reflection'],['60%','mid'],['78%','reflection'],['90%','mid'],['100%','deep']]);
+ const conePaint=gradient('cone',{x1:'12%',y1:'0%',x2:'87%',y2:'80%'},[['0%','reflection'],['28%','mid'],['56%','deep'],['73%','mid'],['100%','reflection']]);
  const rimPaint=gradient('rim',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','mid'],['22%','reflection'],['46%','black'],['68%','glint'],['100%','mid']]);
  const shinePaint=gradient('shine',{x1:'0%',y1:'0%',x2:'100%',y2:'0%'},[['0%','glint',0],['44%','glint',0],['50%','glint',.65],['56%','glint',0],['100%','glint',0]]);
  el('path',{d:BODY},el('clipPath',{id:`${id}-clip`},defs));
@@ -39,10 +39,10 @@ export function mount(host,ctx) {
  return {
   update(){
    if(!animations.length&&ctx.motion!=='still')animations=[
-    top.animate([{transform:'rotate(-1.4deg) scaleX(.994)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(1.4deg) scaleX(.994)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(-1.4deg) scaleX(.994)'}],{duration:540,iterations:Infinity,easing:'linear'}),
+    top.animate([{transform:'rotate(-7deg) scaleX(.98)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(7deg) scaleX(.98)'}],{duration:450,iterations:Infinity,direction:'alternate',easing:'cubic-bezier(.45,0,.55,1)'}),
     reflection.animate([{transform:'translateX(-45px)',opacity:0},{transform:'translateX(0px)',opacity:.95},{transform:'translateX(45px)',opacity:0}],{duration:240,iterations:Infinity,easing:'linear'}),
     rimSpin.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:240,iterations:Infinity,easing:'linear'}),
-    shadow.animate([{transform:'translateX(-.6px) scaleX(.98)'},{transform:'translateX(.6px) scaleX(1.02)'}],{duration:270,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
+    shadow.animate([{transform:'translateX(-2px) scaleX(.96)'},{transform:'translateX(2px) scaleX(1.04)'}],{duration:450,iterations:Infinity,direction:'alternate',easing:'cubic-bezier(.45,0,.55,1)'}),
    ];
    animations.forEach(animation=>ctx.visible?animation.play():animation.pause());
   },
