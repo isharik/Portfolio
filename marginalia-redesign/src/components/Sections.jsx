@@ -810,8 +810,9 @@ function FieldGuideSamples({ kind, samples, onPreview }) {
 }
 
 const web3Articles = [
-  { image: '/images/web3-article-apt.png', title: 'APT on Pharos: From Yield Vault to Evolving On-Chain Asset', date: 'Oct 2', href: 'https://x.com/isharik99/status/2105933520300560461' },
+  { image: '/images/web3-feature-staking.jpg', title: 'Pharos Staking Explained', date: 'Dec 3', href: 'https://x.com/isharik99/status/2128402129224101956' },
   { image: '/images/web3-article-beyond-hype.png', title: 'Pharos Beyond the Hype', date: 'Jul 22', href: 'https://x.com/isharik99/status/2079838304409911448' },
+  { image: '/images/web3-article-apt.png', title: 'APT on Pharos: From Yield Vault to Evolving On-Chain Asset', date: 'Oct 2', href: 'https://x.com/isharik99/status/2105933520300560461' },
   { image: '/images/web3-article-pulse-os.png', title: 'Introducing Pulse OS', date: 'Jul 4', href: 'https://x.com/isharik99/status/2073390275557474504' },
 ]
 
