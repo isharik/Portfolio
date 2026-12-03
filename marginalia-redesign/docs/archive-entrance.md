@@ -1,6 +1,6 @@
 # Archive entrance
 
-Beyond the CV waits until 35% of its section enters the viewport, shows the supplied glitch-text animation reading “Loading your archive” for 2,600 ms, then reveals the introduction and cards with a stagger. It runs once per mounted page. Clicking the navigation link or scrolling into the section uses the same entrance. Navigation and opening interest rooms do not restart it; a full reload does.
+Beyond the CV waits until 35% of its section enters the viewport, shows the supplied glitch-text animation reading “Loading your archive” for 3,000 ms, then reveals the introduction and cards with a stagger. It runs once per mounted page. Clicking the navigation link or scrolling into the section uses the same entrance. Navigation and opening interest rooms do not restart it; a full reload does.
 
 The section uses the shared paper surface and dark dotted texture. Decorative registration marks and category symbols are hidden from assistive technology and never intercept input. The highlighted symbol follows the active card. The gaming room carries the same fine-line details, with compact variants on small screens.
 

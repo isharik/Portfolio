@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import LoaderGlitchText from './ui/loader-glitch-text'
 import './archive-entrance.css'
 
-export const ARCHIVE_ENTRANCE_DURATION = 2600
+export const ARCHIVE_ENTRANCE_DURATION = 3000
 const ARCHIVE_REVEAL_DURATION = 1500
 
 const archiveSymbols = [
