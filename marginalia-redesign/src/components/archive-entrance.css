@@ -4,7 +4,8 @@
 .archive-content[inert] { pointer-events:none; user-select:none; }
 .archive-loader-layer { position:absolute; inset:0; display:grid; place-items:center; padding:20px; opacity:1; transition:opacity 350ms ease-out; animation:archive-loader-in 220ms ease-out both; }
 .archive-loader-layer[data-leaving='true'] { opacity:0; pointer-events:none; animation:none; }
-.archive-loader { gap:14px; font-size:clamp(23px,2.2vw,29px); }
+.archive-loader { gap:11px; font-size:clamp(23px,2.2vw,29px); }
+.archive-loader .sg-loader__text { color:var(--ink); font:600 clamp(24px,2.3vw,30px)/1.15 var(--hand); letter-spacing:.005em; }
 @keyframes archive-loader-in { from { opacity:0; } to { opacity:1; } }
 .archive-content[data-visible='true'] .facts-intro { animation:archive-intro-enter 900ms cubic-bezier(.22,1,.36,1) 80ms both; }
 #beyond-cv .archive-content[data-visible='true'] .facts-accordion-card { animation:archive-card-enter 850ms cubic-bezier(.22,1,.36,1) both; animation-delay:calc(250ms + var(--archive-card-index,0) * 90ms); }

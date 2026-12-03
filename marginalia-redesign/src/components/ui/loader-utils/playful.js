@@ -25,8 +25,13 @@ export function mount(host,ctx) {
  el('path',{d:BODY,fill:bodyPaint,stroke:'var(--sg-metal-edge)','stroke-width':'.65','stroke-linejoin':'round'},top);
  el('path',{d:'M10 77Q48 87 86 77C68 85 59 92 51 103Q48 108 45 103C37 92 28 85 10 77Z',fill:conePaint},top);
  const sheen=el('g',{'clip-path':`url(#${id}-clip)`},top);
- const reflection=el('rect',{x:15,y:7,width:66,height:99,fill:shinePaint,opacity:'.55'},sheen);
+ const reflection=el('rect',{x:15,y:7,width:66,height:99,fill:shinePaint,opacity:'.8'},sheen);
  el('path',{d:'M8 75C14 83 82 83 88 75',fill:'none',stroke:rimPaint,'stroke-width':'1.2','stroke-linecap':'round'},top);
+ // A rotating reflection follows the platter in its own shallow plane.
+ // The solid top keeps its silhouette instead of flipping like a flat icon.
+ const rimPlane=el('g',{transform:'translate(48 75) scale(1 .12)'},top);
+ const rimSpin=el('g',{},rimPlane);rimSpin.style.transformOrigin='0px 0px';rimSpin.style.transformBox='view-box';
+ el('path',{d:'M-34 0A34 34 0 0 1-17-29.45M34 0A34 34 0 0 1 17 29.45',fill:'none',stroke:'var(--sg-metal-glint)','stroke-opacity':'.85','stroke-width':'4','stroke-linecap':'round'},rimSpin);
  el('path',{d:'M48 12C48 33 48 53 43 64',fill:'none',stroke:'var(--sg-metal-glint)','stroke-opacity':'.85','stroke-width':'1.35','stroke-linecap':'round'},top);
  el('path',{d:'M45.5 15C46 36 44 56 39 64M16 73C27 73 35 69 39 65',fill:'none',stroke:'var(--sg-metal-reflection)','stroke-opacity':'.48','stroke-width':'.9','stroke-linecap':'round'},top);
  el('ellipse',{cx:48,cy:10.8,rx:2.3,ry:1,fill:'var(--sg-metal-reflection)',opacity:'.8'},top);
@@ -34,9 +39,10 @@ export function mount(host,ctx) {
  return {
   update(){
    if(!animations.length&&ctx.motion!=='still')animations=[
-    top.animate([{transform:'rotate(-3deg) scaleX(.985)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(3deg) scaleX(.985)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(-3deg) scaleX(.985)'}],{duration:1600,iterations:Infinity,easing:'linear'}),
-    reflection.animate([{transform:'translateX(-14px)',opacity:.25},{transform:'translateX(14px)',opacity:.7}],{duration:760,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
-    shadow.animate([{transform:'translateX(-1px) scaleX(.96)'},{transform:'translateX(1px) scaleX(1.04)'}],{duration:800,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
+    top.animate([{transform:'rotate(-1.4deg) scaleX(.994)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(1.4deg) scaleX(.994)'},{transform:'rotate(0deg) scaleX(1)'},{transform:'rotate(-1.4deg) scaleX(.994)'}],{duration:540,iterations:Infinity,easing:'linear'}),
+    reflection.animate([{transform:'translateX(-45px)',opacity:0},{transform:'translateX(0px)',opacity:.95},{transform:'translateX(45px)',opacity:0}],{duration:240,iterations:Infinity,easing:'linear'}),
+    rimSpin.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:240,iterations:Infinity,easing:'linear'}),
+    shadow.animate([{transform:'translateX(-.6px) scaleX(.98)'},{transform:'translateX(.6px) scaleX(1.02)'}],{duration:270,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}),
    ];
    animations.forEach(animation=>ctx.visible?animation.play():animation.pause());
   },
