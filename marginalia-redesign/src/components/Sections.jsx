@@ -565,7 +565,7 @@ export function Projects() {
   return (
     <section ref={projectSection} id="projects" data-label="Projects" className="sheet paper-sheet projects-sheet">
       <Reveal className="projects-heading"><h2>Projects.</h2><div className="ink-underline short" /><Scribble>work that left the notebook</Scribble></Reveal>
-      <div className="project-gallery">
+      <div className="project-gallery" style={{ '--project-count': projects.length }}>
         {projects.map((project, index) => {
           const phonePreview = project.title === 'Onchain Wizard' ? '/logos/pharos-network.png' : (project.phoneImage || project.image)
           return (

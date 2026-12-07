@@ -394,7 +394,7 @@ h2 { font-size: clamp(74px, 9vw, 132px); line-height: .85; margin-bottom: 28px; 
 .projects-heading { position: relative; }
 .projects-heading h2 { margin-bottom: 16px; }
 .projects-heading .scribble { position: absolute; right: 2%; top: 30px; }
-.project-gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; width: min(1180px,100%); margin: 28px auto 0; align-items: end; }
+.project-gallery { display: grid; grid-template-columns: repeat(var(--project-count, 5), minmax(0, 1fr)); gap: 28px; width: min(1320px,100%); margin: 28px auto 0; align-items: end; }
 .project-item { text-align: center; }
 .project-note { display: block; min-height: 64px; padding: 0 4px 18px; font-size: 20px; }
 .device { display: block; position: relative; width: 100%; aspect-ratio: 390 / 844; padding: 4px; border-radius: 33px; background: linear-gradient(145deg,#252529,#050506); border: 1px solid #5b5b61; box-shadow: inset 0 0 0 1px #111114,inset 1px 0 rgba(255,255,255,.13),0 16px 30px rgba(0,0,0,.28); transition: transform .4s cubic-bezier(.2,.7,.2,1); cursor: pointer; }
@@ -411,6 +411,7 @@ h2 { font-size: clamp(74px, 9vw, 132px); line-height: .85; margin-bottom: 28px; 
 .device:hover .project-screen-2 img { transform: scale(.94); }
 .device-shade { position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(0,0,0,.9)); }
 .project-screen-3 .device-shade { background: linear-gradient(transparent 66%, rgb(0 0 0 / .36)); }
+.project-screen-5 .device-shade { background: linear-gradient(transparent 65%, rgb(0 0 0 / .85)); }
 .device-wallpaper-title {
   position: absolute;
   inset: 30% 8% auto;

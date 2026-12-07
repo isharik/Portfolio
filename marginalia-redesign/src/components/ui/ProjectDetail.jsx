@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 export const projectDetailImages = {
+  Bagley: '/projects/bagley-detail.jpg',
   Proxima: '/projects/proxima-detail.png',
   'Onchain Wizard': '/projects/wizard-detail.png',
   'Pulse OS': '/projects/pulse-detail.png',
@@ -9,6 +10,11 @@ export const projectDetailImages = {
 }
 
 const projectFlows = {
+  Bagley: {
+    theme: 'wizard',
+    context: 'Bagley follows a contribution from an agreed GitHub milestone to an inspectable outcome. Backers fund the work, councils review the exact submitted commit, and settlement connects payment with an independent publication receipt. A downloadable Settlement Passport lets anyone check that evidence without a wallet.',
+    flow: ['Back a milestone and select a contributor', 'Review the exact submitted revision', 'Settle and verify the portable passport'],
+  },
   Proxima: {
     theme: 'proxima',
     context: 'The marketplace gives someone evaluating autonomous agents a path from discovery to hiring. Profiles put the information needed for a decision alongside the next action.',
