@@ -3,6 +3,7 @@ import { profile } from '../data'
 import './creative-work.css'
 
 const clips = [
+  { title: 'Quantum Horizon', file: 'quantum-horizon', duration: '1:37' },
   { title: 'First Transmission', file: 'first-transmission', duration: '0:58' },
   { title: 'A2A', file: 'pharos-a2a', duration: '0:40' },
   { title: 'Curve Volt Value', file: 'world-to-value', duration: '0:44' },
