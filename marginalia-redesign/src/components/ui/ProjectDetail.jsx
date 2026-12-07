@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 export const projectDetailImages = {
-  Bagley: '/projects/bagley-detail.jpg',
+  Bagley: '/projects/bagley-detail.png',
   Proxima: '/projects/proxima-detail.png',
   'Onchain Wizard': '/projects/wizard-detail.png',
   'Pulse OS': '/projects/pulse-detail.png',
